@@ -8,6 +8,8 @@
 >
 > **When the build starts,** this draft is frozen as it stands: private names are replaced by roles, and nothing in it is edited again. Changes after that live in the build's own documents: what the build delivers in its spec, how it is built in its architecture document. So keep build state (what is done, what is in progress) out of this document; it goes stale the day it is written.
 >
+> **The frozen copy does not stay.** It is deleted from the build's repository once v1 is released, which closes the build's first round (git history keeps it), and what must last is written into the build's own documents before that. So mark what must outlast v1: state it under an ID, mark a decision Decided, and list a non-goal as a non-goal. Work after v1 is a new request to the build, not an edit to this draft, and no build session after v1 receives this document. Your own copy may go on; the build does not read it.
+>
 > **Intake map.** The build's first session (Session 0 in the session workflow kit) asks about everything below. Where this draft already answers, mark it Decided and the intake confirms instead of asking.
 >
 > | Intake asks | Answered in |
@@ -314,7 +316,7 @@ _[how the product talks: labels, empty states, errors, notifications, replies. G
 
 ## Part 8: Technical
 
-*Implementation detail you already know (a schema, a module map, a protocol) is welcome here, marked Decided or Proposed. When the build starts, what the intake confirms of it becomes the decided part of the architecture document, and this draft stays as written.*
+*Implementation detail you already know (a schema, a module map, a protocol) is welcome here, marked Decided or Proposed. When the build starts, what the intake confirms of it becomes the decided part of the architecture document, and this draft is not edited again.*
 
 **Trade-off order**
 

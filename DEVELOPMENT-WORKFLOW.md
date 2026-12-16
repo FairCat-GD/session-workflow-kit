@@ -49,7 +49,7 @@ session's prompt.
   is frozen beside it as `docs/spec/DRAFT-<name>.md`, with private details replaced by roles
   and lines crediting or addressing an AI tool removed. The feature file then carries the two
   tables round 1's spec has for its draft: where the round overrides the document, and what
-  builds and what keeps each of its items.
+  builds each of its items and keeps each of its rules.
 - **A round that comes from an audit** keeps the audit beside them as
   `docs/spec/REVIEW-<date>.md`, and so does each architecture review a round places (*Rounds*).
   A review is evidence and a session block is scope, and neither is the other: a
@@ -175,9 +175,10 @@ However it starts, it goes through an intake.
    handoff is rewritten to open the round's first session. Then comes a local commit
    (`docs: open round <N> — <theme>`) and the human's review. At an intake the review checks
    the plan against the code: the pointers and the Read lines, the feasibility, where the
-   spec, `ARCHITECTURE.md` and the code disagree, and each *Survives in* of a traceability
-   table against the place it names. Its fixes land in the spec, the architecture and the plan
-   before the first session opens.
+   spec, `ARCHITECTURE.md` and the code disagree, and, in a traceability table, each *Survives
+   in* against the place it names and each part's Decided statements found in the sections its
+   row names. Its fixes land in the spec, the architecture and the plan before the first
+   session opens.
 4. **Sessions**, one per chat (the cycle below). The plan can change on the way, always with a
    logged reason:
    - **A session can be inserted, with the human,** when a review or a session shows the plan
@@ -201,10 +202,11 @@ However it starts, it goes through an intake.
      from memory: its block's Read line names every done-note's Amendments and the spec's
      amendment notes. Round 1's documentation pass starts the file. A session that the last
      session's review opens brings the entry up to date.
-   - **Where the round's spec has a traceability table, the last session walks it** before
-     `docs/spec/` is emptied: what each *Survives in* names exists and states the item. What
-     is missing is written there, or brought to the human where it is a Decided part. The
-     done-note records the walk: how many rows, and what was missing.
+   - **Where the round's spec has a traceability table, the last session walks its rules**
+     before `docs/spec/` is emptied: what each *Survives in* names exists and states the rule.
+     What is missing is written there, or brought to the human where it is a Decided part. The
+     done-note records the walk: how many rule rows, and what was missing. The rows for a
+     draft's parts were checked by the intake's review and are not walked.
    - **The round's last session is its release.** Where each session is a release, it cuts a
      version even when its own work is documentation, so every round ends on a version a person
      can name and a milestone's tag can mark. A project that releases at milestones cuts one
@@ -1029,7 +1031,7 @@ before the review commit. Leave out a line that has nothing in it.
 - **Checked by hand:** <each manual run, and the user's look at the build, with the outcome.
   What was left unchecked goes to `docs/BACKLOG.md`.>
 - **Traceability walked:** <only in the round's last session, where its spec has the table:
-  how many rows; each one missing and where it was written, or "none missing">.
+  how many rule rows; each one missing and where it was written, or "none missing">.
 - **Falsified:**
   - <each new check: what was broken, and that it failed at its own step>.
 - **Numbers:** <n> unit tests (<±d>), <n> `<harness>` checks (<±d>), <the other baseline
@@ -1186,16 +1188,27 @@ section it belongs to.
 
 ## <Only where the request is a document: Traceability>
 
-A requirement that a session builds survives the document in its tests and the user guide, and
-its *Survives in* is left empty. Everything else names what keeps it: a rule, a Decided item, a
-budget, a setting, and any item that is deferred or dropped. What it names is a place that
-exists in the intake's commit, so that commit's review can check each one. A budget or a
-setting goes into its section's Decided part with its value, which says there whether a session
-may tune it.
+*Survives in* is filled for a rule, and in the part rows below, and nowhere else. A rule binds
+code that is not written yet, whether or not a check enforces it; a requirement is built once
+and then held by its own tests. The cell names the invariant, the section of `ARCHITECTURE.md`
+or the place in `CLAUDE.md` that states the rule, or, for a rule about deferred work, its
+backlog item, each written in the intake's commit, so that commit's review can check it. A
+number that is a rule (a budget a later session must stay within) is stated there, with whether
+a session may tune it; a number that ships as data is not, and the rule that governs it is.
+Everything else leaves the cell empty: a requirement lives on in its tests and the user guide, a
+deferred or dropped item in *Built by*, and the rest in git history with the round's spec files,
+which `docs/ROUNDS.md` leads to.
+
+The last rows take the document part by part, or section by section where it has no parts, for
+the Decided statements that carry no id and are not listed above. A part with none has no row.
+Each statement either went into a section or was dropped by a decision the owner saw, and the
+counts add up to the part's total. The intake's review finds each statement in the sections
+named; the close does not walk these rows.
 
 | Item | Built by | Survives in |
 |---|---|---|
-| <every item in the document, by id or name> | <session id(s), or Backlog> | <the place that keeps it once the document is deleted: an invariant (number), a section of `ARCHITECTURE.md`, `CLAUDE.md`, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
+| <every item in the document that carries an id; a requirement or a rule without an id by name> | <session id(s), "Backlog: <item>", "dropped at intake, decision <n>", or "none" for a rule no session builds> | <for a rule only: an invariant (number), a section of `ARCHITECTURE.md`, `CLAUDE.md`, or its backlog item> |
+| <each part or section of the document that holds them: "<Part <n>, or the section>: <k> Decided statements without an id"> | — | <where they went, with the count in each: "*<section>* (<j>), *<section>* (<j>), dropped at intake, decision <n> (<j>)"> |
 ```
 
 A decision the user changes later is added beside the one it changes, never edited in:
@@ -1359,7 +1372,8 @@ round, so it never points into a spec file or the draft.
 
 ## Deferred
 
-- **<The item>.** <What it is, and where it was left out: "left out at the round <N> intake".>
+- **<The item>.** <What it is, any rule already decided for it, and where it was left out: "left
+  out at the round <N> intake".>
 
 ## Not yet checked by hand
 

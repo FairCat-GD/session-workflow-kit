@@ -60,10 +60,10 @@ so I can accept it quickly. Where the PDD marks an answer **Decided**, list it f
 instead of asking it, and say so if you see a reason it is wrong; where it marks one
 **Proposed**, ask, with its proposal as your recommendation unless you would recommend
 otherwise. Where the PDD contradicts itself, ask which part wins. Where the Decided items are
-too many for one batch, do not list them all: show them once in your plan, in the spec's
-traceability table, and bring me only the ones you would challenge, the ones that contradict
-each other, and the ones you had to interpret to place. Do not move to step 2 until every open
-item is answered or explicitly deferred.
+too many for one batch, do not list them all: your plan shows where they land (the spec's
+traceability table, by id and part by part for the rest), and you bring me only the ones you
+would challenge, the ones that contradict each other, and the ones you had to interpret to
+place. Do not move to step 2 until every open item is answered or explicitly deferred.
 
 ## Step 2: write the round-1 documents
 
@@ -92,16 +92,17 @@ recommends; they never settle a choice I have not made.
      `docs/BACKLOG.md`.
    - **PDD amendments.** The draft stays frozen, so this table is how a session knows which of
      the two wins.
-   - **Traceability.** Every item in the draft that carries an id, Decided items included, and
-     every requirement that carries none, mapped to the session(s) that build it or to the
-     backlog. A requirement with no session is a gap in the plan. A requirement that a session
-     builds survives the draft in its tests and the user guide. For everything else (a rule, a
-     Decided item, a budget, a setting, and any item that is deferred or dropped) the table
-     also names what keeps it once the draft is deleted, since what survives nowhere is lost at
-     the close. It names a place you write in this session (an invariant, a section of the
-     architecture, `CLAUDE.md`, a backlog heading), never something a later session will
-     build, so my review can check it. This table is also what lets each session read only its
-     own parts of the draft.
+   - **Traceability.** Every item in the draft that carries an id, and every requirement or rule
+     that carries none, mapped to the session(s) that build it, to its backlog item, or to the
+     decision that dropped it. A requirement with no session is a gap in the plan. A rule also
+     names where it survives the draft: an invariant, a section of the architecture,
+     `CLAUDE.md`, or its backlog item where the work is deferred, each written in this session,
+     so my review can check it. A rule here binds code that is not written yet, whether or not a
+     check enforces it; a requirement is built once and then held by its own tests. Nothing else
+     needs a survivor: what is not kept is in git history with the round's spec files. The table
+     ends with one row for each part of the draft that holds Decided statements without an id,
+     saying how many, and which sections they went into or which decision dropped them. This
+     table is also what lets each session read only its own parts of the draft.
 3. **`docs/ARCHITECTURE.md`**, how the system is built, from the outline in the workflow's
    templates. It outlasts the round, so every intake answer about how the system is built goes
    into its Decided parts and not into the spec. Its invariants start from the draft's own list,
@@ -131,9 +132,10 @@ recommends; they never settle a choice I have not made.
      - anything still open moved to `docs/BACKLOG.md`;
      - `docs/ROUNDS.md` started, with round 1's entry, from every done-note's Amendments and
        the spec's amendments;
-     - the spec's traceability table walked: what each *Survives in* names exists and states
-       the item, what is missing is written there, or brought to me where it is a Decided
-       part, and the done-note records the walk;
+     - the spec's traceability table walked for its rules: what each *Survives in* names exists
+       and states the rule, what is missing is written there, or brought to me where it is a
+       Decided part, and the done-note records the walk. The rows for the draft's parts were
+       checked by Session 0's review and are not walked;
      - then, after its review, the separate `docs: close round 1` commit.
 5. **`CLAUDE.md`**, from the template below, filled in from the spec and the architecture.
    Keep it lean: rules that are always true, not history. Seed its *Watch for* section with the
@@ -143,8 +145,9 @@ recommends; they never settle a choice I have not made.
    decided this project deviates from it (no user guide, releases at milestones…), add the *In
    this repository* paragraph under its introduction and change nothing else.
 7. **`docs/BACKLOG.md`**, from the template: everything in the PDD that is not v1, under
-   Deferred, Directions and Decided against, each item written out in full, since the close
-   deletes the draft it came from. Keep the *Not yet checked by hand* heading; it starts empty.
+   Deferred, Directions and Decided against, each item written out in full, with any rule
+   already decided for it, since the close deletes the draft it came from. Keep the *Not yet
+   checked by hand* heading; it starts empty.
 8. **`docs/next-session-prompt.md`**: the prompt for Session 1, from the mid-round template.
    It has no previous session to report, so its state is what Session 0 decided that the spec
    and the architecture do not say.
@@ -166,11 +169,12 @@ recommends; they never settle a choice I have not made.
   no stamp yet, so it checks this commit too.
 - Commit locally with explicit paths: `docs: open round 1 — <product>`. Do not add a remote and
   do not push unless I ask.
-- I run `/code-review high` on the commit. It checks the spec, the architecture and the plan
-  for contradictions, gaps and sessions too big for one chat, every Read line against what its
-  session needs, the traceability table for a requirement with no session and each *Survives
-  in* against the place it names, and the architecture for a subsystem no session builds. Fix
-  what it finds; a finding that changes a decision is mine to call. Commit the fixes as
+- I run `/code-review high` on the commit. It checks the spec, the architecture and the plan for
+  contradictions, gaps and sessions too big for one chat; every Read line against what its
+  session needs; the traceability table for a requirement with no session, each *Survives in*
+  against the place it names, and each part's Decided statements found in the sections its row
+  names; and the architecture for a subsystem no session builds. Fix what it finds; a finding
+  that changes a decision is mine to call. Commit the fixes as
   `review: <the findings, in plain words>, and <n> smaller`.
 - Print the one-line opener as your last message, ready to paste, and stop:
   `Read docs/next-session-prompt.md and do the session it names: Session 1, the scaffold, release 0.1.0.`
@@ -274,10 +278,10 @@ which outlasts the round.
 
 ## 1. Resolved decisions (<YYYY-MM-DD>, at intake)
 
-Decisions <n–m> were answered by the user at intake.< Decisions <n–m> were marked Decided in
-the PDD and confirmed by the user; each points at its PDD place rather than restating it.>
-Decisions <n–m> were proposed by the intake from the PDD and approved with the Session 0
-plan.< The PDD's other Decided items are in §4, approved with that plan.> The last collects
+Decisions <n–m> were answered by the user at intake.< Decisions <n–m> were marked Decided in the
+PDD and confirmed by the user; each points at its PDD place rather than restating it.> Decisions
+<n–m> were proposed by the intake from the PDD and approved with the Session 0 plan.< The PDD's
+other Decided items are traced in §4, by id and part by part for the rest.> The last collects
 what round 1 leaves out. None is re-litigated by an implementing session; a change is added
 beside the decision as an **Amended <YYYY-MM-DD> by the user** note. An answer about how the
 system is built is not here: it is in `ARCHITECTURE.md`, in the section it belongs to.
@@ -316,16 +320,27 @@ Among them, every project has the ones below.>
 
 ## 4. Traceability
 
-A requirement that a session builds survives the draft in its tests and the user guide, and its
-*Survives in* is left empty. Everything else names what keeps it: a rule, a Decided item, a
-budget, a setting, and any item that is deferred or dropped. What it names is a place that
-exists in Session 0's commit, so that commit's review can check each one. A budget or a setting
-goes into its section's Decided part with its value, which says there whether a session may
-tune it.
+*Survives in* is filled for a rule, and in the part rows below, and nowhere else. A rule binds
+code that is not written yet, whether or not a check enforces it; a requirement is built once
+and then held by its own tests. The cell names the invariant, the section of `ARCHITECTURE.md`
+or the place in `CLAUDE.md` that states the rule, or, for a rule about deferred work, its
+backlog item, each written in Session 0's commit, so that commit's review can check it. A number
+that is a rule (a budget a later session must stay within) is stated there, with whether a
+session may tune it; a number that ships as data is not, and the rule that governs it is.
+Everything else leaves the cell empty: a requirement lives on in its tests and the user guide, a
+deferred or dropped item in *Built by*, and the rest in git history with the round's spec files,
+which `docs/ROUNDS.md` leads to.
+
+The last rows take the draft part by part, or section by section where it has no parts, for the
+Decided statements that carry no id and are not listed above. A part with none has no row. Each
+statement either went into a section or was dropped by a decision the owner saw, and the counts
+add up to the part's total. Session 0's review finds each statement in the sections named; the
+close does not walk these rows.
 
 | Item | Built by | Survives in |
 |---|---|---|
-| <every item in the draft by id, Decided items included; a requirement without an id by name> | <session id(s), or Backlog> | <the place that keeps it once the draft is deleted: an invariant (number), a section of `ARCHITECTURE.md`, `CLAUDE.md`, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
+| <every item in the draft that carries an id; a requirement or a rule without an id by name> | <session id(s), "Backlog: <item>", "dropped at intake, decision <n>", or "none" for a rule no session builds> | <for a rule only: an invariant (number), a section of `ARCHITECTURE.md`, `CLAUDE.md`, or its backlog item> |
+| <each part or section of the draft that holds them: "<Part <n>, or the section>: <k> Decided statements without an id"> | — | <where they went, with the count in each: "*<section>* (<j>), *<section>* (<j>), dropped at intake, decision <n> (<j>)"> |
 
 ## 5. Definition of done for v1
 
