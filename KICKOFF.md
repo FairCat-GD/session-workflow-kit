@@ -1,7 +1,8 @@
 # Kickoff: Session 0 of a new project
 
 You have been given three files: this one, `DEVELOPMENT-WORKFLOW.md`, and a product design draft
-(the **PDD**). Read `DEVELOPMENT-WORKFLOW.md` in full first, templates included, then the PDD.
+(the **PDD**), which may come with further files that are part of it. Read
+`DEVELOPMENT-WORKFLOW.md` in full first, templates included, then the PDD.
 This project will be built under that workflow, and this chat is its **Session 0: the intake
 of round 1**.
 
@@ -50,8 +51,11 @@ Ask me in small batches. For every question, give your recommended answer and on
 so I can accept it quickly. Where the PDD marks an answer **Decided**, list it for me to confirm
 instead of asking it, and say so if you see a reason it is wrong; where it marks one
 **Proposed**, ask, with its proposal as your recommendation unless you would recommend
-otherwise. Where the PDD contradicts itself, ask which part wins. Do not move to step 2 until
-every open item is answered or explicitly deferred.
+otherwise. Where the PDD contradicts itself, ask which part wins. Where the Decided items are
+too many for one batch, do not list them all: show them once in your plan, in the spec's
+traceability table, and bring me only the ones you would challenge, the ones that contradict
+each other, and the ones you had to interpret to place. Do not move to step 2 until every open
+item is answered or explicitly deferred.
 
 ## Step 2: write the round-1 documents
 
@@ -61,11 +65,18 @@ I said yes to a review of the plan, have it done before you show me the plan, an
 with what the review changed and rejected. Use the templates at the end of
 `DEVELOPMENT-WORKFLOW.md`, and the two at the end of this file, for every file that has one.
 
+The draft is deleted when round 1 closes, so what must last is written where it stays: its
+rules into the invariants and Decided parts, its non-goals into the backlog's *Decided
+against*, its roadmap into *Directions*, its own terms into the architecture's Overview, and
+its pillars, where it names any, into `CLAUDE.md`'s opening. Pillars shape what a session
+recommends; they never settle a choice I have not made.
+
 1. **`docs/spec/PDD.md`**: the draft as I gave it, frozen, with these edits only: private
    details are replaced by roles ("the owner", "the first game"), its own list of private names
    is removed where it has one, and lines crediting or addressing an AI tool are removed. The
    original stays outside the repository, and a resolved decision says the draft was edited
-   this way.
+   this way. A further file of the draft goes in beside it as `docs/spec/DRAFT-<name>.md`,
+   edited the same way.
 2. **`docs/spec/SPEC.md`**, the contract for v1, from the template below. Three of its sections
    carry the whole round:
    - **Resolved decisions**, dated and numbered, one per intake answer about what v1 delivers,
@@ -73,9 +84,11 @@ with what the review changed and rejected. Use the templates at the end of
      `docs/BACKLOG.md`.
    - **PDD amendments.** The draft stays frozen, so this table is how a session knows which of
      the two wins.
-   - **Traceability.** Every requirement in the draft, mapped to the session(s) that build it
-     or to the backlog. A requirement with no session is a gap in the plan, and this table is
-     what lets each session read only its own parts of the draft.
+   - **Traceability.** Every item in the draft that carries an id, Decided items included, and
+     every requirement that carries none, mapped to the session(s) that build it or to the
+     backlog, and to what keeps it once the draft is deleted. A requirement with no session is
+     a gap in the plan, and a rule that survives nowhere is lost at the close. This table is
+     also what lets each session read only its own parts of the draft.
 3. **`docs/ARCHITECTURE.md`**, how the system is built, from the outline in the workflow's
    templates. It outlasts the round, so every intake answer about how the system is built goes
    into its Decided parts and not into the spec. Its invariants start from the draft's own list,
@@ -104,6 +117,8 @@ with what the review changed and rejected. Use the templates at the end of
      - anything still open moved to `docs/BACKLOG.md`;
      - `docs/ROUNDS.md` started, with round 1's entry, from every done-note's Amendments and
        the spec's amendments;
+     - the spec's traceability table walked: what each row's *Survives in* names exists, and
+       says it;
      - then, after its review, the separate `docs: close round 1` commit.
 5. **`CLAUDE.md`**, from the template below, filled in from the spec and the architecture.
    Keep it lean: rules that are always true, not history. Seed its *Watch for* section with the
@@ -138,9 +153,9 @@ with what the review changed and rejected. Use the templates at the end of
   do not push unless I ask.
 - I run `/code-review high` on the commit. It checks the spec, the architecture and the plan
   for contradictions, gaps and sessions too big for one chat, every Read line against what its
-  session needs, the traceability table for a requirement with no session, and the
-  architecture for a subsystem no session builds. Fix what it finds; a finding that
-  changes a decision is mine to call. Commit the fixes as
+  session needs, the traceability table for a requirement with no session or an item that
+  survives nowhere, and the architecture for a subsystem no session builds. Fix what it finds;
+  a finding that changes a decision is mine to call. Commit the fixes as
   `review: <the findings, in plain words>, and <n> smaller`.
 - Print the one-line opener as your last message, ready to paste, and stop:
   `Read docs/next-session-prompt.md and do the session it names: Session 1, the scaffold, release 0.1.0.`
@@ -286,9 +301,9 @@ Among them, every project has the ones below.>
 
 ## 4. Traceability
 
-| Requirement | Session |
-|---|---|
-| <the draft's requirements, by id or name> | <session id(s), or Backlog> |
+| Item | Built by | Survives in |
+|---|---|---|
+| <every item in the draft by id, Decided items included; a requirement without an id by name> | <session id(s), or Backlog> | <what keeps it once the draft is deleted: an invariant (number), a section of `ARCHITECTURE.md`, a test or gate, a setting, the user guide, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
 
 ## 5. Definition of done for v1
 
@@ -314,6 +329,9 @@ Fill every `<…>`, and delete a section only when it truly does not apply.
 <One paragraph: what it is, for whom, and the platform. Name any machine identifiers that
 must keep their spelling even if the product is renamed (package name, storage keys, bundle
 id), because data lives under them.>
+
+<Where the draft names the product's pillars, a line or two on them: they shape what a session
+recommends, and never settle a choice the owner has not made. Leave out where it names none.>
 
 **Read `docs/ARCHITECTURE.md`'s overview, invariants and baseline, and the sections your
 session's block names, before changing code.** It describes how the system is built: the stack
