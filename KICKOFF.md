@@ -98,8 +98,10 @@ recommends; they never settle a choice I have not made.
      builds survives the draft in its tests and the user guide. For everything else (a rule, a
      Decided item, a budget, a setting, and any item that is deferred or dropped) the table
      also names what keeps it once the draft is deleted, since what survives nowhere is lost at
-     the close. This table is also what lets each session read
-     only its own parts of the draft.
+     the close. It names a place you write in this session (an invariant, a section of the
+     architecture, `CLAUDE.md`, a backlog heading), never something a later session will
+     build, so my review can check it. This table is also what lets each session read only its
+     own parts of the draft.
 3. **`docs/ARCHITECTURE.md`**, how the system is built, from the outline in the workflow's
    templates. It outlasts the round, so every intake answer about how the system is built goes
    into its Decided parts and not into the spec. Its invariants start from the draft's own list,
@@ -129,8 +131,8 @@ recommends; they never settle a choice I have not made.
      - `docs/ROUNDS.md` started, with round 1's entry, from every done-note's Amendments and
        the spec's amendments;
      - the spec's traceability table walked: what each *Survives in* names exists and states
-       the item, and what is missing is written there, or brought to me where it is a Decided
-       part;
+       the item, what is missing is written there, or brought to me where it is a Decided
+       part, and the done-note records the walk;
      - then, after its review, the separate `docs: close round 1` commit.
 5. **`CLAUDE.md`**, from the template below, filled in from the spec and the architecture.
    Keep it lean: rules that are always true, not history. Seed its *Watch for* section with the
@@ -165,9 +167,9 @@ recommends; they never settle a choice I have not made.
   do not push unless I ask.
 - I run `/code-review high` on the commit. It checks the spec, the architecture and the plan
   for contradictions, gaps and sessions too big for one chat, every Read line against what its
-  session needs, the traceability table for a requirement with no session or an item that
-  survives nowhere, and the architecture for a subsystem no session builds. Fix what it finds;
-  a finding that changes a decision is mine to call. Commit the fixes as
+  session needs, the traceability table for a requirement with no session and each *Survives
+  in* against the place it names, and the architecture for a subsystem no session builds. Fix
+  what it finds; a finding that changes a decision is mine to call. Commit the fixes as
   `review: <the findings, in plain words>, and <n> smaller`.
 - Print the one-line opener as your last message, ready to paste, and stop:
   `Read docs/next-session-prompt.md and do the session it names: Session 1, the scaffold, release 0.1.0.`
@@ -315,11 +317,14 @@ Among them, every project has the ones below.>
 
 A requirement that a session builds survives the draft in its tests and the user guide, and its
 *Survives in* is left empty. Everything else names what keeps it: a rule, a Decided item, a
-budget, a setting, and any item that is deferred or dropped.
+budget, a setting, and any item that is deferred or dropped. What it names is a place that
+exists in Session 0's commit, so that commit's review can check each one. A budget or a setting
+goes into its section's Decided part with its value, which says there whether a session may
+tune it.
 
 | Item | Built by | Survives in |
 |---|---|---|
-| <every item in the draft by id, Decided items included; a requirement without an id by name> | <session id(s), or Backlog> | <what keeps it once the draft is deleted: an invariant (number), a section of `ARCHITECTURE.md`, a test or gate, a setting, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
+| <every item in the draft by id, Decided items included; a requirement without an id by name> | <session id(s), or Backlog> | <the place that keeps it once the draft is deleted: an invariant (number), a section of `ARCHITECTURE.md`, `CLAUDE.md`, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
 
 ## 5. Definition of done for v1
 

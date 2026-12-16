@@ -51,8 +51,8 @@ session's prompt.
   tables round 1's spec has for its draft: where the round overrides the document, and what
   builds and what keeps each of its items.
 - **A round that comes from an audit** keeps the audit beside them as
-  `docs/spec/REVIEW-<date>.md`, and so does each architecture review a long round places at its
-  milestones. A review is evidence and a session block is scope, and neither is the other: a
+  `docs/spec/REVIEW-<date>.md`, and so does each architecture review a round places (*Rounds*).
+  A review is evidence and a session block is scope, and neither is the other: a
   finding becomes scope only when the human turns it into a decision or a block, at an intake
   or in the review session's plan mode.
 - **Either way,** the spec is read-only once the round's first session opens. When the human
@@ -155,6 +155,14 @@ However it starts, it goes through an intake.
      and which of them the milestone waits for. Those go to an inserted fix session, which cuts
      a fix version. Each of the rest becomes an amendment to a later block or part of an
      inserted fix session.
+   - **A shorter round places none, and its intake offers one only with a reason.** The reason
+     is that more than five build sessions, the ones that change product code, will have run
+     since the last architecture review by the time the round closes, or since Session 1 where
+     none has run (`docs/ROUNDS.md` lists each round's sessions and reviews). Or it is that the
+     round reworks a layer much else builds on, data that cannot be rebuilt, or a privacy or
+     security rail. The review sits before the round's last session, so the round's release
+     holds its fixes, and the round itself is its milestone. It is costly, so it runs only on
+     the human's yes, and asking says so. Most short rounds have no such reason.
    - **Each block lists under Confirms the Decided parts of `ARCHITECTURE.md` it is the first
      to build on** (*The documents*). Round 1 plans a walking skeleton as early as it can,
      usually Session 1 or 2: a thin slice through every layer and to each external system, so
@@ -165,9 +173,10 @@ However it starts, it goes through an intake.
 3. **The intake ends like any session.** The items it picked leave `docs/BACKLOG.md`, and the
    handoff is rewritten to open the round's first session. Then comes a local commit
    (`docs: open round <N> — <theme>`) and the human's review. At an intake the review checks
-   the plan against the code: the pointers and the Read lines, the feasibility, and where the
-   spec, `ARCHITECTURE.md` and the code disagree. Its fixes land in the spec, the architecture
-   and the plan before the first session opens.
+   the plan against the code: the pointers and the Read lines, the feasibility, where the
+   spec, `ARCHITECTURE.md` and the code disagree, and each *Survives in* of a traceability
+   table against the place it names. Its fixes land in the spec, the architecture and the plan
+   before the first session opens.
 4. **Sessions**, one per chat (the cycle below). The plan can change on the way, always with a
    logged reason:
    - **A session can be inserted, with the human,** when a review or a session shows the plan
@@ -192,7 +201,8 @@ However it starts, it goes through an intake.
      session's review opens brings the entry up to date.
    - **Where the round's spec has a traceability table, the last session walks it** before
      `docs/spec/` is emptied: what each *Survives in* names exists and states the item. What
-     is missing is written there, or brought to the human where it is a Decided part.
+     is missing is written there, or brought to the human where it is a Decided part. The
+     done-note records the walk: how many rows, and what was missing.
    - **The round's last session is its release.** Where each session is a release, it cuts a
      version even when its own work is documentation, so every round ends on a version a person
      can name and a milestone's tag can mark. A project that releases at milestones cuts one
@@ -628,13 +638,12 @@ Each commit's subject is in *Git*.
   before tagging, once the human has said whether to push; on a yes it tags locally as the
   chat's last act before its final opener, after the review, the close and any approved push,
   so the tag holds the review's fixes and no amend moves the commit from under it. A milestone
-  that waits for an architecture review (*Rounds*) is tagged after it instead, on the commit
-  that holds the fixes it waited for, or the review's own where it waited for none. The tag
-  names the version the manifest holds there, the table's tagged mark moves to that version
-  with the amendment that inserts the fix session, and the session that makes that commit
-  asks, as that chat's last act before its final opener. The tag is pushed only with its own
-  approval (`git push origin <tag>`); unlike a push of commits, that push adds no commit and
-  carries no note.
+  that waits for an architecture review (*Rounds*) is tagged after it instead: the review
+  session asks, or the fix session it opened, as that chat's last act. The tag names the
+  version the manifest holds on that commit, and the table's tagged mark moves there with the
+  amendment that inserts the fix session. The tag is pushed only with its own approval
+  (`git push origin <tag>`); unlike a push of commits, that push adds no commit and carries no
+  note.
 
 ## A clean repository
 
@@ -999,6 +1008,8 @@ before the review commit. Leave out a line that has nothing in it.
 - **Measured:** <each claim about runtime behaviour, and the version it was measured on>.
 - **Checked by hand:** <each manual run, and the user's look at the build, with the outcome.
   What was left unchecked goes to `docs/BACKLOG.md`.>
+- **Traceability walked:** <only in the round's last session, where its spec has the table:
+  how many rows; each one missing and where it was written, or "none missing">.
 - **Falsified:**
   - <each new check: what was broken, and that it failed at its own step>.
 - **Numbers:** <n> unit tests (<±d>), <n> `<harness>` checks (<±d>), <the other baseline
@@ -1157,11 +1168,14 @@ section it belongs to.
 
 A requirement that a session builds survives the document in its tests and the user guide, and
 its *Survives in* is left empty. Everything else names what keeps it: a rule, a Decided item, a
-budget, a setting, and any item that is deferred or dropped.
+budget, a setting, and any item that is deferred or dropped. What it names is a place that
+exists in the intake's commit, so that commit's review can check each one. A budget or a
+setting goes into its section's Decided part with its value, which says there whether a session
+may tune it.
 
 | Item | Built by | Survives in |
 |---|---|---|
-| <every item in the document, by id or name> | <session id(s), or Backlog> | <what keeps it once the document is deleted: an invariant (number), a section of `ARCHITECTURE.md`, a test or gate, a setting, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
+| <every item in the document, by id or name> | <session id(s), or Backlog> | <the place that keeps it once the document is deleted: an invariant (number), a section of `ARCHITECTURE.md`, `CLAUDE.md`, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
 ```
 
 A decision the user changes later is added beside the one it changes, never edited in:
@@ -1392,7 +1406,8 @@ git history, with the round's number for N and a file's name from its entry for 
 ## Round <N>: <theme> (<what it released: x.y.z, or x.y.z to x.y.z>, closed <YYYY-MM-DD>)
 
 - **Asked:** <the request, in a line>.
-- **Sessions:** <ids in order, the inserted ones marked>.
+- **Sessions:** <ids in order, the inserted ones marked, each architecture review named as
+  one>.
 - **Spec files:** `<SPEC.md and PDD.md, or FEATURE-name.md>`, `<DRAFT-name.md>`,
   `<REVIEW-date.md>`, `SESSIONS.md`.
 - **Built differently from what was asked:** <each with the session it comes from: "7: …;
@@ -1524,7 +1539,7 @@ commands themselves are in `CLAUDE.md`.
 | Unit | `verify` | <…> | <…> |
 | Hygiene | `verify`, with the drafted commit message; in full when the term list or the stage changes | Private terms in files, paths and messages; attribution in messages; secrets by their exact shapes; conflict markers | Images and binaries; a term joined inside one lowercase run; attribution in files; a home-directory path; a secret of any other shape |
 | <Harness> | <the sessions that run it> | <…> | <…> |
-| Architecture reviews | At the milestones of a round of more than five build sessions | The code against this file and the round's spec | Runtime behaviour |
+| Architecture reviews | At the milestones of a round of more than five build sessions; in a shorter round, where the intake offered one and the user said yes | The code against this file and the round's spec | Runtime behaviour |
 | By hand | Recorded in done-notes | <…> | Anything not written down; what nobody checked goes to the backlog |
 
 ## Packaging
