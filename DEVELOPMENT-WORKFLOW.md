@@ -1304,11 +1304,12 @@ Release <x.y.z>.
 
 ```markdown
 No round is in progress. Read CLAUDE.md, *The session cycle* in docs/DEVELOPMENT-WORKFLOW.md,
-docs/ARCHITECTURE.md's overview, invariants and baseline, the last entry of docs/ROUNDS.md,
-then this file; then the sections of docs/ARCHITECTURE.md and docs/USER-GUIDE.md the request
-touches, and any a block will point at. The next session is an **intake**: write the user's
-request down verbatim, ask what it leaves open, and plan the round in `docs/spec/`, a Read line
-in every block (see `docs/DEVELOPMENT-WORKFLOW.md`, *Rounds*).
+docs/ARCHITECTURE.md's overview, invariants and baseline, the last entry of docs/ROUNDS.md and
+the Sessions lines of the entries before it, back to the last one that names an architecture
+review, then this file; then the sections of docs/ARCHITECTURE.md and docs/USER-GUIDE.md the
+request touches, and any a block will point at. The next session is an **intake**: write the
+user's request down verbatim, ask what it leaves open, and plan the round in `docs/spec/`, a
+Read line in every block (see `docs/DEVELOPMENT-WORKFLOW.md`, *Rounds*).
 
 ## State you need that is not in the docs
 
