@@ -102,6 +102,8 @@ with what the review changed and rejected. Use the templates at the end of
      - the README;
      - `CLAUDE.md` pointed at the user guide too;
      - anything still open moved to `docs/BACKLOG.md`;
+     - `docs/ROUNDS.md` started, with round 1's entry, from every done-note's Amendments and
+       the spec's amendments;
      - then, after its review, the separate `docs: close round 1` commit.
 5. **`CLAUDE.md`**, from the template below, filled in from the spec and the architecture.
    Keep it lean: rules that are always true, not history. Seed its *Watch for* section with the
@@ -111,8 +113,8 @@ with what the review changed and rejected. Use the templates at the end of
    decided this project deviates from it (no user guide, releases at milestones…), add the *In
    this repository* paragraph under its introduction and change nothing else.
 7. **`docs/BACKLOG.md`**, from the template: everything in the PDD that is not v1, under
-   Deferred, Directions and Decided against. Keep the *Not yet checked by hand* heading; it
-   starts empty.
+   Deferred, Directions and Decided against, each item written out in full, since the close
+   deletes the draft it came from. Keep the *Not yet checked by hand* heading; it starts empty.
 8. **`docs/next-session-prompt.md`**: the prompt for Session 1, from the mid-round template.
    It has no previous session to report, so its state is what Session 0 decided that the spec
    and the architecture do not say.

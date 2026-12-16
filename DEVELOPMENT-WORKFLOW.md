@@ -22,6 +22,7 @@ project's own standing rules live in its `CLAUDE.md`, not here.
 | `docs/spec/` | **the round in progress**: its spec file(s), any reviews and its `SESSIONS.md`; while a session runs parallel parts, their notes in `parts/` | spec read-only, except dated amendments the human makes; SESSIONS amendable with a logged reason; part notes deleted by the session commit; the folder is emptied when the round closes |
 | `docs/next-session-prompt.md` | **state**: what the next session needs that the docs do not say | rewritten by every session as its last act |
 | `CHANGELOG.md` | what shipped, per version, written for the person using the product | append-only for content |
+| `docs/ROUNDS.md` | what each closed round was: its request, its versions and sessions, and where it was built differently from what was asked | one entry per round, written by the round's last session; never edited after the close |
 | `docs/BACKLOG.md` | work that has been named but belongs to no round, and checks nobody has done by hand | items move out when a round picks them up |
 | `CLAUDE.md` | standing rules, loaded into every session automatically | edited as rules change; kept lean |
 | `docs/ARCHITECTURE.md` | **how the system is built**, as decided and as built: the external systems it depends on, the stack and its pins, the layers and their boundaries, the data layer, the invariants, the testing strategy, the deliberate decisions, the known debt and the baseline counts | written by Session 0; kept true by every session; its Decided parts change only with the human, each change logged |
@@ -163,7 +164,13 @@ However it starts, it goes through an intake.
      names its backlog item instead of a session.
    - **The round's last session reads, cold, the sections of `ARCHITECTURE.md` the round's
      blocks named**, against the code. It corrects a Built part that drifted, and brings any
-     Decided part the code breaks to the human. Round 1's documentation pass reads all of it.
+     Decided part the code breaks to the human. Where it finds a citation of a spec file there
+     (*A clean repository*, "What no script judges"), it rewrites it, unless the line is one
+     that is never rewritten. Round 1's documentation pass reads all of it.
+   - **The round's last session writes the round's entry in `docs/ROUNDS.md`** (template at
+     the end), before its commit, so the review covers it. It writes from the records, not
+     from memory: its block's Read line names every done-note's Amendments and the spec's
+     amendment notes. Round 1's documentation pass starts the file.
    - **The round's last session is its release.** Where each session is a release, it cuts a
      version even when its own work is documentation, so every round ends on a version a person
      can name and a milestone's tag can mark. A project that releases at milestones cuts one
@@ -514,7 +521,7 @@ Each commit's subject is in *Git*.
 | **Intake** | the round's spec files and `SESSIONS.md`; in round 1, also `docs/ARCHITECTURE.md`, `CLAUDE.md`, this file and `docs/BACKLOG.md` | `docs/ARCHITECTURE.md`, in a later round whose request changes how the system is built; `docs/BACKLOG.md` (what the intake declined); the handoff, which now opens the first session | from `docs/BACKLOG.md`, the items the round picked up |
 | **Contract** for a session's parts | the interfaces the parts meet at, as code: types, signatures and stubs that fail if called | the shared registries, with the entries the parts would each add, pointing at the stubs | — |
 | **Part** of a session | the code and tests in the files its brief lists; its part note, `docs/spec/parts/<id>.<n>.md` | only the area docs its brief names | code the part retires, inside its own files |
-| **Session** | the code and its tests; the version's CHANGELOG entry; the block's done-note | the manifest's version; `ARCHITECTURE.md` and its baseline; `USER-GUIDE.md`; `README.md`; `CLAUDE.md`; `docs/BACKLOG.md`; the handoff | code the session retires, and every doc line that described it; after parallel parts, `docs/spec/parts/` |
+| **Session** | the code and its tests; the version's CHANGELOG entry; the block's done-note; in the round's last session, the round's entry in `docs/ROUNDS.md` | the manifest's version; `ARCHITECTURE.md` and its baseline; `USER-GUIDE.md`; `README.md`; `CLAUDE.md`; `docs/BACKLOG.md`; the handoff | code the session retires, and every doc line that described it; after parallel parts, `docs/spec/parts/` |
 | **Before the merges**, the coordinator's own step while parts run | the code and tests of a step no part touches | its own stubs, filled in from the contract | — |
 | **Merge** of a part, or of a contract change | the branch's commits, as one `--no-ff` merge, with the human's resolution of any conflict or red `verify`, and nothing else | — | — |
 | **Paused at integration** | — | the handoff, naming the open parts and their branches | — |
@@ -529,7 +536,8 @@ Each commit's subject is in *Git*.
   and the done-notes carry what it will need.
 - **Never removed or rewritten:** a CHANGELOG entry's content; a done-note, which the review
   only adds to; a resolved decision in a spec file, which is amended beside itself rather than
-  edited; a line of `ARCHITECTURE.md`'s *Decision log*.
+  edited; a line of `ARCHITECTURE.md`'s *Decision log*; an entry of `docs/ROUNDS.md`, once
+  its round has closed.
 
 ## The rules
 
@@ -702,7 +710,13 @@ is amended for it. The review commit and the push note's amend go the same way.
 - no file the change made obsolete stays;
 - the docs that describe the change are true (the cycle, step 7);
 - nothing private the stage cannot see: a home-directory path, attribution in a file, the
-  owner's data.
+  owner's data;
+- a document that outlasts the round (`ARCHITECTURE.md`, `CLAUDE.md`, the user guide, the
+  README, the backlog) cites no item of a spec file: not a path to one of the round's files, a
+  decision's number, a draft's id or a finding. It says what it means, and where the origin
+  matters it names the round and the item in words, "round 4, decision 9" or "round 4's review,
+  F1"; `docs/ROUNDS.md` leads to them. A Built part's "Not yet: Session <id>" is the one
+  exception, and it goes when the part is built or the round closes.
 
 A finding is fixed, or left with its reason, like a review finding: in the done-note, or in the
 commit message where there is none (an intake and its review, or the close).
@@ -898,7 +912,7 @@ feature file(s), and anything left open moves to `docs/BACKLOG.md`.
 |---|---|---|---|
 | <id> | <one line> | <decision numbers; `ARCHITECTURE.md` sections> | **<x.y.z>** |
 | <id> | Architecture review: <milestone> | <decision numbers> | — |
-| <last id> | Docs, changelog, manual runs; the round's `ARCHITECTURE.md` sections read cold; close the round | <decision numbers> | **<x.y.z>**<, tagged, when the intake made it a milestone> |
+| <last id> | Docs, changelog, manual runs; the round's `ARCHITECTURE.md` sections read cold; the round's entry in `ROUNDS.md`; close the round | <decision numbers> | **<x.y.z>**<, tagged, when the intake made it a milestone> |
 ```
 
 ### A session block
@@ -1223,10 +1237,10 @@ Release <x.y.z>.
 
 ```markdown
 No round is in progress. Read CLAUDE.md, *The session cycle* in docs/DEVELOPMENT-WORKFLOW.md,
-docs/ARCHITECTURE.md's overview, invariants and baseline, then this file; then the sections of
-docs/ARCHITECTURE.md the request touches, and any a block will point at. The next session is
-an **intake**: write the user's request down verbatim, ask what it leaves open,
-and plan the round in `docs/spec/`, a Read line in every block (see
+docs/ARCHITECTURE.md's overview, invariants and baseline, the last entry of docs/ROUNDS.md,
+then this file; then the sections of docs/ARCHITECTURE.md the request touches, and any a block
+will point at. The next session is an **intake**: write the user's request down verbatim, ask
+what it leaves open, and plan the round in `docs/spec/`, a Read line in every block (see
 `docs/DEVELOPMENT-WORKFLOW.md`, *Rounds*).
 
 ## State you need that is not in the docs
@@ -1251,7 +1265,8 @@ and plan the round in `docs/spec/`, a Read line in every block (see
 Work that has been named but belongs to no session. Each item goes through an intake before it
 runs (a `docs/spec/FEATURE-*.md` with the request verbatim and the decisions resolved, then a
 block in `docs/spec/SESSIONS.md`; see `docs/DEVELOPMENT-WORKFLOW.md`). When an item is picked
-up, it moves out of this file.
+up, it moves out of this file. Each item says in full what it is: this file outlasts every
+round, so it never points into a spec file or the draft.
 
 ## Deferred
 
@@ -1305,12 +1320,41 @@ All notable changes to <Product> are documented here. The format follows
 [0.1.0]: <repo URL>/commit/<full sha>
 ```
 
+### `docs/ROUNDS.md`
+
+Round 1's last session starts it, and each round's last session adds its entry (*Rounds*, the
+close). The last two bullets take a line only if the next request would be written wrong
+without it; most of a round's amendments stay in git history.
+
+```markdown
+# Rounds
+
+One entry per closed round, oldest first. The round's last session writes it from the
+done-notes, and it is never edited after the close: a later round that reverses something says
+so in its own entry. It records what happened and sets no rule. What a session must act on is
+in `CLAUDE.md`, `docs/ARCHITECTURE.md` or `docs/BACKLOG.md`. A closed round's spec files are in
+git history, with the round's number for N and a file's name from its entry for FILE:
+`git show "$(git log -1 --format=%H --grep='^docs: close round N$')^:docs/spec/FILE"`
+
+## Round <N>: <theme> (<x.y.z> to <x.y.z>, closed <YYYY-MM-DD>)
+
+- **Asked:** <the request, in a line>.
+- **Sessions:** <ids in order, the inserted ones marked>.
+- **Spec files:** `<SPEC.md and PDD.md, or FEATURE-name.md>`, `<REVIEW-date.md>`,
+  `SESSIONS.md`.
+- **Built differently from what was asked:** <each with the session it comes from: "7: …;
+  12a: …". A change to a Decided part names its *Decision log* line and does not restate it.
+  Or "none".>
+- **Harder than planned:** <each with its session. Or "none".>
+```
+
 ### `docs/ARCHITECTURE.md`: the outline
 
 Session 0 writes it from the intake, and every session after keeps it true (*The documents*).
 Keep every section, writing "None" where one has nothing: the Read lines point at its sections
 by name. It outlasts every round, so it states what it needs and never points into a spec file
-or the draft, which the round's close deletes.
+or the draft, which the round's close deletes. Where the origin of a line matters, it names the
+round and the item in words: "round 4, decision 9".
 
 ````markdown
 # <Product> — architecture
