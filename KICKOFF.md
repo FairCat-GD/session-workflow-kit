@@ -2,9 +2,8 @@
 
 You have been given three files: this one, `DEVELOPMENT-WORKFLOW.md`, and a product design draft
 (the **PDD**), which may come with further files that are part of it. Read
-`DEVELOPMENT-WORKFLOW.md` in full first, templates included, then the PDD.
-This project will be built under that workflow, and this chat is its **Session 0: the intake
-of round 1**.
+`DEVELOPMENT-WORKFLOW.md` in full first, templates included, then the PDD. This project will be
+built under that workflow, and this chat is its **Session 0: the intake of round 1**.
 
 Session 0 writes documents and no product code. Its output is:
 - a repository in which Session 1 can start cold;
@@ -16,10 +15,10 @@ Session 0 writes documents and no product code. Its output is:
 The PDD is a draft, and it will leave things open that a build cannot. Before writing anything,
 list what it leaves underdetermined, including at least:
 - **What v1 is.** The smallest version that is worth using, and everything in the PDD that is
-  explicitly *not* v1. Where the PDD asks v1 to keep something open for a later version (a
-  seam, a field, a format), that is v1 scope: ask what, and why. It becomes a Decided part of
-  the architecture with its reason, and one check in v1 that uses it the way the later version
-  will. Without such a check it is a Direction in the backlog, not something v1 builds.
+  explicitly *not* v1. Where the PDD asks v1 to keep something open for a later version (an
+  interface, a field, a format), that is v1 scope: ask what, and why. It becomes a Decided part
+  of the architecture, with its reason, and v1 gets one check that uses it the way the later
+  version will. Without such a check it is a Direction in the backlog, not something v1 builds.
 - **Platform and stack.** Language, framework, runtime, any version that must be pinned, and
   where the test runner's runtime differs from the shipped one.
 - **External systems.** Every app, service or OS facility it talks to or runs inside: what
@@ -32,10 +31,12 @@ list what it leaves underdetermined, including at least:
   Which of them, and what else, only one chat can use at a time (a live external app, a
   single-instance desktop app, a fixed port, one real device): these are the project's
   exclusive resources, which parallel parts never run.
-- **Checks that cost money or vary between runs,** only where the product has a model inside:
-  which evals exist, what a run of each costs, and the threshold each must meet. They stay out
-  of `verify`. A block that needs one names it in its Gates, with the number of runs and the
-  threshold; a paid run needs my yes; and the model's id is a pin.
+- **Checks that cost money or vary between runs,** only where the product calls a language
+  model: which evals (scored runs of the model's output) exist, what a run of each costs, and
+  the threshold each must meet. They stay out of `verify`. A block that needs one names it in
+  its Gates, with the number of runs and the threshold; a paid run needs my yes; and the
+  model's id is a pin. Write the answers into the architecture's testing strategy, and the rule
+  on paid runs into `CLAUDE.md`, so later rounds have them.
 - **Distribution.** How it is built, signed, installed and updated, or explicitly not.
 - **Versions and the remote.** Each session is a release by default; say if this project should
   release at milestones instead. Which versions are milestones that get a tag. Whether there is
@@ -93,9 +94,12 @@ recommends; they never settle a choice I have not made.
      the two wins.
    - **Traceability.** Every item in the draft that carries an id, Decided items included, and
      every requirement that carries none, mapped to the session(s) that build it or to the
-     backlog, and to what keeps it once the draft is deleted. A requirement with no session is
-     a gap in the plan, and a rule that survives nowhere is lost at the close. This table is
-     also what lets each session read only its own parts of the draft.
+     backlog. A requirement with no session is a gap in the plan. A requirement that a session
+     builds survives the draft in its tests and the user guide. For everything else (a rule, a
+     Decided item, a budget, a setting, and any item that is deferred or dropped) the table
+     also names what keeps it once the draft is deleted, since what survives nowhere is lost at
+     the close. This table is also what lets each session read
+     only its own parts of the draft.
 3. **`docs/ARCHITECTURE.md`**, how the system is built, from the outline in the workflow's
    templates. It outlasts the round, so every intake answer about how the system is built goes
    into its Decided parts and not into the spec. Its invariants start from the draft's own list,
@@ -124,8 +128,9 @@ recommends; they never settle a choice I have not made.
      - anything still open moved to `docs/BACKLOG.md`;
      - `docs/ROUNDS.md` started, with round 1's entry, from every done-note's Amendments and
        the spec's amendments;
-     - the spec's traceability table walked: what each row's *Survives in* names exists, and
-       says it;
+     - the spec's traceability table walked: what each *Survives in* names exists and states
+       the item, and what is missing is written there, or brought to me where it is a Decided
+       part;
      - then, after its review, the separate `docs: close round 1` commit.
 5. **`CLAUDE.md`**, from the template below, filled in from the spec and the architecture.
    Keep it lean: rules that are always true, not history. Seed its *Watch for* section with the
@@ -268,11 +273,11 @@ which outlasts the round.
 
 Decisions <n–m> were answered by the user at intake.< Decisions <n–m> were marked Decided in
 the PDD and confirmed by the user; each points at its PDD place rather than restating it.>
-Decisions <n–m> were proposed by the intake from the PDD and approved with the Session 0 plan.
-The last collects what round 1 leaves out. None is re-litigated by an implementing session; a
-change is added beside the decision as an **Amended <YYYY-MM-DD> by the user** note. An answer
-about how the system is built is not here: it is in `ARCHITECTURE.md`, in the section it
-belongs to.
+Decisions <n–m> were proposed by the intake from the PDD and approved with the Session 0
+plan.< The PDD's other Decided items are in §4, approved with that plan.> The last collects
+what round 1 leaves out. None is re-litigated by an implementing session; a change is added
+beside the decision as an **Amended <YYYY-MM-DD> by the user** note. An answer about how the
+system is built is not here: it is in `ARCHITECTURE.md`, in the section it belongs to.
 
 <One decision per intake answer about what v1 delivers, in the order the intake reached them.
 Among them, every project has the ones below.>
@@ -308,9 +313,13 @@ Among them, every project has the ones below.>
 
 ## 4. Traceability
 
+A requirement that a session builds survives the draft in its tests and the user guide, and its
+*Survives in* is left empty. Everything else names what keeps it: a rule, a Decided item, a
+budget, a setting, and any item that is deferred or dropped.
+
 | Item | Built by | Survives in |
 |---|---|---|
-| <every item in the draft by id, Decided items included; a requirement without an id by name> | <session id(s), or Backlog> | <what keeps it once the draft is deleted: an invariant (number), a section of `ARCHITECTURE.md`, a test or gate, a setting, the user guide, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
+| <every item in the draft by id, Decided items included; a requirement without an id by name> | <session id(s), or Backlog> | <what keeps it once the draft is deleted: an invariant (number), a section of `ARCHITECTURE.md`, a test or gate, a setting, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
 
 ## 5. Definition of done for v1
 
@@ -322,8 +331,8 @@ Among them, every project has the ones below.>
    `ARCHITECTURE.md`; an invariant marked *Held by* the last read of each diff needs none.
 5. `docs/ARCHITECTURE.md`'s Built parts describe the system as built; `docs/USER-GUIDE.md` and
    a truthful README exist; `CLAUDE.md` points at them.
-6. Everything still open is in `docs/BACKLOG.md`, and `docs: close round 1` has emptied
-   `docs/spec/`.
+6. Everything still open is in `docs/BACKLOG.md`, round 1 has its entry in `docs/ROUNDS.md`,
+   and `docs: close round 1` has emptied `docs/spec/`.
 ````
 
 ## `CLAUDE.md` template

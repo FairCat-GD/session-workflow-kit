@@ -43,12 +43,13 @@ session's prompt.
   detail it points into the draft rather than copying it, so the draft stays until the round
   closes. How the system is built is not in the spec: Session 0 writes it into
   `docs/ARCHITECTURE.md`, which outlasts the round. A draft of more than one file keeps each
-  further file beside it, frozen the same way, as `docs/spec/DRAFT-<name>.md`.
+  further file beside `PDD.md`, frozen the same way, as `docs/spec/DRAFT-<name>.md`.
 - **Every later round:** one `docs/spec/FEATURE-<name>.md` per request, holding the request
   verbatim and a dated list of the decisions resolved at intake. A request given as a document
-  is frozen beside it as `docs/spec/DRAFT-<name>.md`, the way round 1's draft is, and the
-  feature file then carries the two tables round 1's spec has for its draft: where the round
-  overrides the document, and what builds and what keeps each of its items.
+  is frozen beside it as `docs/spec/DRAFT-<name>.md`, with private details replaced by roles
+  and lines crediting or addressing an AI tool removed. The feature file then carries the two
+  tables round 1's spec has for its draft: where the round overrides the document, and what
+  builds and what keeps each of its items.
 - **A round that comes from an audit** keeps the audit beside them as
   `docs/spec/REVIEW-<date>.md`, and so does each architecture review a long round places at its
   milestones. A review is evidence and a session block is scope, and neither is the other: a
@@ -59,12 +60,12 @@ session's prompt.
   changes, as a dated **Amended <date> by the user** note saying what changed and why. The
   original text stays. A session never amends the spec on its own authority.
 
-**A round's inputs are frozen and leave with it; the documents that outlast it are the
-product.** The draft and every later request stay as given until the close deletes them, and
+**A round's inputs are frozen and leave with it; what lasts is written into the documents that
+outlast it.** The draft and every later request stay as given until the close deletes them, and
 what overrides them is recorded in the round's spec. A later round that reworks or removes what
-an earlier one built does not go back to them: its intake reads the new request against
-`ARCHITECTURE.md`, the user guide and the code, and writes what it replaces into the feature
-file (*What this changes of what exists*).
+an earlier one built does not go back to them: its intake reads the new request against the
+sections of `ARCHITECTURE.md` and the user guide it touches, and against the code, and writes
+what it replaces into the feature file (*What this changes of what exists*).
 
 **`ARCHITECTURE.md` keeps what is decided apart from what is built.** **Decided** is the
 human's: what an intake answered, and what the human settled with a session, in plan mode, at a
@@ -105,9 +106,10 @@ However it starts, it goes through an intake.
    - A request that asks for judgement ("what is missing before 2.0?") is answered by an audit
      first, of the code, the docs and whatever the product promises. The intake then proposes
      groups of work for the human to pick from.
-   - The request is read against `ARCHITECTURE.md`, the user guide and the code before
-     anything is asked. What it would replace, change or remove of what exists goes into the
-     feature file (*What this changes of what exists*).
+   - In a later round, the request is read against the sections of `ARCHITECTURE.md` and the
+     user guide it touches, and against the code, before anything is asked. What it would
+     replace, change or remove of what exists goes into the feature file (*What this changes of
+     what exists*).
    - What the request leaves underdetermined is asked in small batches, each question with a
      recommended answer and one line on why. A contradiction is asked about, not resolved by a
      guess.
@@ -147,10 +149,12 @@ However it starts, it goes through an intake.
      what was decided, in its own commit, so no later session builds on it. Code that breaks a
      Decided part is a finding, for the human. Where a milestone goes out beyond the
      repository (its tag, a publish, a rollout to users), that step waits for the review: the
-     intake plans it after the review's block, never in the session before it. In its plan
-     mode the human picks which findings become scope, and which of them the milestone waits
-     for. Those go to an inserted fix session, which cuts a fix version. Each of the rest
-     becomes an amendment to a later block or part of an inserted fix session.
+     intake plans it after the review, in the review's block where it is only a tag (*Git*),
+     otherwise in the next session's block or a block of its own, and never in the session
+     before the review. In the review's plan mode the human picks which findings become scope,
+     and which of them the milestone waits for. Those go to an inserted fix session, which cuts
+     a fix version. Each of the rest becomes an amendment to a later block or part of an
+     inserted fix session.
    - **Each block lists under Confirms the Decided parts of `ARCHITECTURE.md` it is the first
      to build on** (*The documents*). Round 1 plans a walking skeleton as early as it can,
      usually Session 1 or 2: a thin slice through every layer and to each external system, so
@@ -178,15 +182,17 @@ However it starts, it goes through an intake.
      names its backlog item instead of a session.
    - **The round's last session reads, cold, the sections of `ARCHITECTURE.md` the round's
      blocks named**, against the code. It corrects a Built part that drifted, and brings any
-     Decided part the code breaks to the human. Where it finds a citation of a spec file there
-     (*A clean repository*, "What no script judges"), it rewrites it, unless the line is one
-     that is never rewritten. Round 1's documentation pass reads all of it.
+     Decided part the code breaks to the human. Round 1's documentation pass reads all of it.
+     Where the read finds a citation of a spec file (*A clean repository*, "What no script
+     judges"), it rewrites it, unless the line is one that is never rewritten.
    - **The round's last session writes the round's entry in `docs/ROUNDS.md`** (template at
      the end), before its commit, so the review covers it. It writes from the records, not
      from memory: its block's Read line names every done-note's Amendments and the spec's
-     amendment notes. Round 1's documentation pass starts the file.
+     amendment notes. Round 1's documentation pass starts the file. A session that the last
+     session's review opens brings the entry up to date.
    - **Where the round's spec has a traceability table, the last session walks it** before
-     `docs/spec/` is emptied: what each row's *Survives in* names exists, and says it.
+     `docs/spec/` is emptied: what each *Survives in* names exists and states the item. What
+     is missing is written there, or brought to the human where it is a Decided part.
    - **The round's last session is its release.** Where each session is a release, it cuts a
      version even when its own work is documentation, so every round ends on a version a person
      can name and a milestone's tag can mark. A project that releases at milestones cuts one
@@ -437,8 +443,8 @@ messaging the coordinator's chat where the tool allows it.
 conflict at every merge, so only the coordinator writes them, at integration.
 - **The coordinator's alone:** `SESSIONS.md`, the handoff, `CHANGELOG.md`, the version in the
   manifest, `ARCHITECTURE.md`'s baseline table, Decided parts and *Decision log*,
-  `docs/BACKLOG.md` and `CLAUDE.md`. A part's note carries the human's answer to its stop; the
-  coordinator writes it in at integration.
+  `docs/BACKLOG.md`, `docs/ROUNDS.md` and `CLAUDE.md`. A part's note carries the human's answer
+  to its stop; the coordinator writes it in at integration.
 - **A part writes a part note instead,** `docs/spec/parts/<id>.<n>.md`, in its own branch
   (template at the end). It holds what the part built, measured and falsified, its numbers, and
   anything it could not finish. It is a file rather than a chat report because a report may
@@ -537,7 +543,7 @@ Each commit's subject is in *Git*.
 | **Intake** | the round's spec files and `SESSIONS.md`; in round 1, also `docs/ARCHITECTURE.md`, `CLAUDE.md`, this file and `docs/BACKLOG.md` | `docs/ARCHITECTURE.md`, in a later round whose request changes how the system is built; `docs/BACKLOG.md` (what the intake declined); the handoff, which now opens the first session | from `docs/BACKLOG.md`, the items the round picked up |
 | **Contract** for a session's parts | the interfaces the parts meet at, as code: types, signatures and stubs that fail if called | the shared registries, with the entries the parts would each add, pointing at the stubs | — |
 | **Part** of a session | the code and tests in the files its brief lists; its part note, `docs/spec/parts/<id>.<n>.md` | only the area docs its brief names | code the part retires, inside its own files |
-| **Session** | the code and its tests; the version's CHANGELOG entry; the block's done-note; in the round's last session, the round's entry in `docs/ROUNDS.md` | the manifest's version; `ARCHITECTURE.md` and its baseline; `USER-GUIDE.md`; `README.md`; `CLAUDE.md`; `docs/BACKLOG.md`; the handoff | code the session retires, and every doc line that described it; after parallel parts, `docs/spec/parts/` |
+| **Session** | the code and its tests; the version's CHANGELOG entry; the block's done-note; in the round's last session, the round's entry in `docs/ROUNDS.md` | the manifest's version; `ARCHITECTURE.md` and its baseline; `USER-GUIDE.md`; `README.md`; `CLAUDE.md`; `docs/BACKLOG.md`; the round's entry in `docs/ROUNDS.md`, in a session the round's last review opened; the handoff | code the session retires, and every doc line that described it; after parallel parts, `docs/spec/parts/` |
 | **Before the merges**, the coordinator's own step while parts run | the code and tests of a step no part touches | its own stubs, filled in from the contract | — |
 | **Merge** of a part, or of a contract change | the branch's commits, as one `--no-ff` merge, with the human's resolution of any conflict or red `verify`, and nothing else | — | — |
 | **Paused at integration** | — | the handoff, naming the open parts and their branches | — |
@@ -626,8 +632,9 @@ Each commit's subject is in *Git*.
   that holds the fixes it waited for, or the review's own where it waited for none. The tag
   names the version the manifest holds there, the table's tagged mark moves to that version
   with the amendment that inserts the fix session, and the session that makes that commit
-  asks. The tag is pushed only with its own approval (`git push origin <tag>`); unlike a push
-  of commits, that push adds no commit and carries no note.
+  asks, as that chat's last act before its final opener. The tag is pushed only with its own
+  approval (`git push origin <tag>`); unlike a push of commits, that push adds no commit and
+  carries no note.
 
 ## A clean repository
 
@@ -732,8 +739,8 @@ is amended for it. The review commit and the push note's amend go the same way.
   README, the backlog) cites no item of a spec file: not a path to one of the round's files, a
   decision's number, a draft's id or a finding. It says what it means, and where the origin
   matters it names the round and the item in words, "round 4, decision 9" or "round 4's review,
-  F1"; `docs/ROUNDS.md` leads to them. A Built part's "Not yet: Session <id>" is the one
-  exception, and it goes when the part is built or the round closes.
+  F1"; `docs/ROUNDS.md` leads to them. Saying where scope lives, as `CLAUDE.md` and the
+  backlog's opening do, is not a citation.
 
 A finding is fixed, or left with its reason, like a review finding: in the done-note, or in the
 commit message where there is none (an intake and its review, or the close).
@@ -924,7 +931,7 @@ One block per session, in order, each run by *The session cycle* in
 `<FEATURE-name.md>` beside this file, which is read-only; do not re-litigate them. A session
 that finds its block wrong amends it and records the reason in the block and in
 `docs/next-session-prompt.md`. <last id> closes the round: it deletes this file and the
-feature file(s), and anything left open moves to `docs/BACKLOG.md`.
+round's other spec files, and anything left open moves to `docs/BACKLOG.md`.
 
 | Session | Scope | Decisions | Version |
 |---|---|---|---|
@@ -946,7 +953,8 @@ they gave them.>
 **Read:** `<spec file>` <decisions by number, sections by name>; `PDD.md` or `DRAFT-<name>.md`
 <parts and items, where the round has one>; `ARCHITECTURE.md` <invariants by number, sections
 by name>; `REVIEW-<date>.md` <findings, where a review amended this block>;
-`DEVELOPMENT-WORKFLOW.md` <sections beyond the cycle it builds from>.
+`DEVELOPMENT-WORKFLOW.md` <sections beyond the cycle it builds from>; <in the round's last
+block: `SESSIONS.md`, every done-note's Amendments, and the spec's amendment notes>.
 
 - **<Scope item>** (decision <n>, or the `ARCHITECTURE.md` section that decides it).
   - <What changes, with `file:line` pointers to the code as the intake saw it.>
@@ -1068,8 +1076,9 @@ not finished.
 `verify` run on the drafted message last.
 
 **Never:** write `SESSIONS.md`, the handoff, `CHANGELOG.md`, the version, ARCHITECTURE's
-baseline, Decided parts or *Decision log*, `docs/BACKLOG.md` or `CLAUDE.md`; cherry-pick; merge,
-except a contract change the coordinator sends you; push; start parts of your own.
+baseline, Decided parts or *Decision log*, `docs/BACKLOG.md`, `docs/ROUNDS.md` or `CLAUDE.md`;
+cherry-pick; merge, except a contract change the coordinator sends you; push; start parts of
+your own.
 
 **Stop** when the spec or `ARCHITECTURE.md` turns out wrong, a decision is underdetermined or
 the interface does not hold, and ask the coordinator: <how this part reaches it: through the
@@ -1112,7 +1121,8 @@ and deletes it in the session commit. Leave out a line that has nothing in it.
 > <The user's words, exactly as given.>
 
 <Only where the request came as a document: "The request is `DRAFT-<name>.md`, beside this
-file, frozen as received, with private details replaced by roles.">
+file, frozen as received, with private details replaced by roles and lines crediting or
+addressing an AI tool removed.">
 
 <One paragraph: what the intake did (an audit, a proposal of groups of work), what the user
 took and what they declined, and anything they said about audience or platform.>
@@ -1121,9 +1131,9 @@ took and what they declined, and anything they said about audience or platform.>
 
 ## What this changes of what exists
 
-<Found by reading the request against `ARCHITECTURE.md`, the user guide and the code: each
-Decided part it replaces, behaviour it changes or removes, data it migrates, backlog items it
-makes moot. Or "Nothing: it only adds.">
+<Found by reading the request against the sections of `ARCHITECTURE.md` and the user guide it
+touches, and against the code: each Decided part it replaces, behaviour it changes or removes,
+data it migrates, backlog items it makes moot. Or "Nothing: it only adds.">
 
 ## Resolved decisions (<YYYY-MM-DD>, at intake)
 
@@ -1145,9 +1155,13 @@ section it belongs to.
 
 ## <Only where the request is a document: Traceability>
 
+A requirement that a session builds survives the document in its tests and the user guide, and
+its *Survives in* is left empty. Everything else names what keeps it: a rule, a Decided item, a
+budget, a setting, and any item that is deferred or dropped.
+
 | Item | Built by | Survives in |
 |---|---|---|
-| <every item in the document, by id or name> | <session id(s), or Backlog> | <what keeps it once the document is deleted: an invariant (number), a section of `ARCHITECTURE.md`, a test or gate, a setting, the user guide, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
+| <every item in the document, by id or name> | <session id(s), or Backlog> | <what keeps it once the document is deleted: an invariant (number), a section of `ARCHITECTURE.md`, a test or gate, a setting, a backlog heading; or "dropped at intake, decision <n>"; or "nothing: a one-time choice"> |
 ```
 
 A decision the user changes later is added beside the one it changes, never edited in:
@@ -1158,14 +1172,14 @@ A decision the user changes later is added beside the one it changes, never edit
 
 ### `docs/spec/REVIEW-<date>.md`, an architecture review
 
-Two rules make a review worth its session. The code is read once, cold, by fresh read-only
-agents: one, or several that split the code by area where it is more than one can hold. Each
-gets the documents, the code, the tests and the blocks ahead, and is asked what is wrong, what
-is missing and what will fail. The session reads the documents whole and sweeps them against
-the code: each invariant's and boundary's *Enforced by* located, and each Built claim and block
-pointer the sessions touched checked. It reads the rest of the code only where a finding leads,
-and keeps a finding only once it has verified it on the code path. Every claim points at
-`file:line` on a named commit, or at a measurement.
+A cold read and verified findings make a review worth its session. The code is read once, cold,
+by fresh read-only agents: one, or several that split the code by area where it is more than
+one can hold. Each gets the documents, the code, the tests and the blocks ahead, and is asked
+what is wrong, what is missing and what will fail. The session reads the documents whole and
+sweeps them against the code: each invariant's and boundary's *Enforced by* located, and each
+Built claim and block pointer the sessions touched checked. It reads the rest of the code only
+where a finding leads, and keeps a finding only once it has verified it on the code path. Every
+claim points at `file:line` on a named commit, or at a measurement.
 
 A second read, by the session itself, is the exception. Where what is under review is among the
 riskiest (data that cannot be rebuilt, a privacy or security rail, a layer everything after it
@@ -1228,7 +1242,7 @@ Decided by the user in plan mode, <YYYY-MM-DD>:
 | Finding | Where |
 |---|---|
 | F1 | Block <id>: <the amendment> |
-| F<n>, F<n> | Inserted session **<id>a: review fixes — <milestone>**, <x.y.z>; later versions shift |
+| F<n>, F<n> | Inserted session **<id>a: review fixes — <milestone>**, <x.y.z><; the milestone waits for it>; later versions shift |
 | F<n> | `ARCHITECTURE.md` <section>: the Built part corrected in this session |
 | F<n> | Recorded here; nothing to do |
 
@@ -1277,10 +1291,10 @@ Release <x.y.z>.
 ```markdown
 No round is in progress. Read CLAUDE.md, *The session cycle* in docs/DEVELOPMENT-WORKFLOW.md,
 docs/ARCHITECTURE.md's overview, invariants and baseline, the last entry of docs/ROUNDS.md,
-then this file; then the sections of docs/ARCHITECTURE.md the request touches, and any a block
-will point at. The next session is an **intake**: write the user's request down verbatim, ask
-what it leaves open, and plan the round in `docs/spec/`, a Read line in every block (see
-`docs/DEVELOPMENT-WORKFLOW.md`, *Rounds*).
+then this file; then the sections of docs/ARCHITECTURE.md and docs/USER-GUIDE.md the request
+touches, and any a block will point at. The next session is an **intake**: write the user's
+request down verbatim, ask what it leaves open, and plan the round in `docs/spec/`, a Read line
+in every block (see `docs/DEVELOPMENT-WORKFLOW.md`, *Rounds*).
 
 ## State you need that is not in the docs
 
@@ -1375,7 +1389,7 @@ in `CLAUDE.md`, `docs/ARCHITECTURE.md` or `docs/BACKLOG.md`. A closed round's sp
 git history, with the round's number for N and a file's name from its entry for FILE:
 `git show "$(git log -1 --format=%H --grep='^docs: close round N$')^:docs/spec/FILE"`
 
-## Round <N>: <theme> (<x.y.z> to <x.y.z>, closed <YYYY-MM-DD>)
+## Round <N>: <theme> (<what it released: x.y.z, or x.y.z to x.y.z>, closed <YYYY-MM-DD>)
 
 - **Asked:** <the request, in a line>.
 - **Sessions:** <ids in order, the inserted ones marked>.
