@@ -92,7 +92,8 @@ with what the review changed and rejected. Use the templates at the end of
      workflow's *Rounds*): each Decided part of `ARCHITECTURE.md` is listed in the block that
      first builds on it.
    - **Where the workflow's *Rounds* places architecture reviews,** name the milestones, and
-     what each review measures against the sessions after it.
+     what each review measures against the sessions after it. Where a milestone goes out beyond
+     the repository (its tag, a publish, a rollout to users), plan that step after its review.
    - **The last session of the round is the documentation pass,** and it releases `1.0.0`. Its
      Read line is everything, like an architecture review's:
      - `docs/ARCHITECTURE.md` read cold against the code: every Built part true, what the

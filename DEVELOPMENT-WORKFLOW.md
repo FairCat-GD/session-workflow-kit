@@ -123,16 +123,19 @@ However it starts, it goes through an intake.
    slice rather than one layer.
    - **A round of more than five build sessions places an architecture review after each
      milestone**, a point where a layer that later sessions build on is finished. A session's
-     review sees one diff; an architecture review reads the code of every session so far, cold,
-     against `ARCHITECTURE.md` and the spec, and finds the drift between sessions that no diff
-     shows, and where `ARCHITECTURE.md` no longer describes the code. It is a session
-     with its own block, whose Read line is everything, and it writes
+     review sees one diff; an architecture review has the code of every session so far read
+     cold, by fresh read-only agents, against `ARCHITECTURE.md` and the spec, and finds the
+     drift between sessions that no diff shows, and where `ARCHITECTURE.md` no longer describes
+     the code. It is a session with its own block, whose Read line is everything, and it writes
      `docs/spec/REVIEW-<date>.md` (template at the end): findings only, no product code, no
      version. It does correct a Built part of `ARCHITECTURE.md` that fell behind code doing
      what was decided, in its own commit, so no later session builds on it. Code that breaks a
-     Decided part is a finding, for the human. In its plan mode the human picks which findings
-     become scope. Each becomes an amendment to a later block or part of an inserted fix
-     session.
+     Decided part is a finding, for the human. Where a milestone goes out beyond the
+     repository (its tag, a publish, a rollout to users), that step waits for the review: the
+     intake plans it after the review's block, never in the session before it. In its plan
+     mode the human picks which findings become scope, and which of them the milestone waits
+     for. Those go to an inserted fix session, which cuts a fix version. Each of the rest
+     becomes an amendment to a later block or part of an inserted fix session.
    - **Each block lists under Confirms the Decided parts of `ARCHITECTURE.md` it is the first
      to build on** (*The documents*). Round 1 plans a walking skeleton as early as it can,
      usually Session 1 or 2: a thin slice through every layer and to each external system, so
@@ -594,9 +597,13 @@ Each commit's subject is in *Git*.
   them: the session table marks a milestone's version as tagged. The session that cuts it asks
   before tagging, once the human has said whether to push; on a yes it tags locally as the
   chat's last act before its final opener, after the review, the close and any approved push,
-  so the tag holds the review's fixes and no amend moves the commit from under it. The tag is
-  pushed only with its own approval (`git push origin <tag>`); unlike a push of commits, that
-  push adds no commit and carries no note.
+  so the tag holds the review's fixes and no amend moves the commit from under it. A milestone
+  that waits for an architecture review (*Rounds*) is tagged after it instead, on the commit
+  that holds the fixes it waited for, or the review's own where it waited for none. The tag
+  names the version the manifest holds there, the table's tagged mark moves to that version
+  with the amendment that inserts the fix session, and the session that makes that commit
+  asks. The tag is pushed only with its own approval (`git push origin <tag>`); unlike a push
+  of commits, that push adds no commit and carries no note.
 
 ## A clean repository
 
@@ -1098,9 +1105,21 @@ A decision the user changes later is added beside the one it changes, never edit
 
 ### `docs/spec/REVIEW-<date>.md`, an architecture review
 
-Two rules make a review worth its session. The read is done twice, the second time cold,
-without sight of the first read's notes, and a finding is kept only once it has been verified
-on the code path. Every claim points at `file:line` on a named commit, or at a measurement.
+Two rules make a review worth its session. The code is read once, cold, by fresh read-only
+agents: one, or several that split the code by area where it is more than one can hold. Each
+gets the documents, the code, the tests and the blocks ahead, and is asked what is wrong, what
+is missing and what will fail. The session reads the documents whole and sweeps them against
+the code: each invariant's and boundary's *Enforced by* located, and each Built claim and block
+pointer the sessions touched checked. It reads the rest of the code only where a finding leads,
+and keeps a finding only once it has verified it on the code path. Every claim points at
+`file:line` on a named commit, or at a measurement.
+
+A second read, by the session itself, is the exception. Where what is under review is among the
+riskiest (data that cannot be rebuilt, a privacy or security rail, a layer everything after it
+builds on), the session says why in a line, before any agent starts, and offers it. It is
+costly, so it runs only on the human's yes, and asking says so. The session then reads that
+area in full itself before it starts the agents, so the two reads stay independent. Most
+reviews have no such reason, and one yes sets no rule for the next.
 
 ```markdown
 # Review <id>: the architecture after the <milestone> milestone
@@ -1110,8 +1129,9 @@ against `ARCHITECTURE.md` and `<spec file>` <sections>. This file is evidence, n
 changes no product code and cuts no version. The user chose, in plan mode, which findings
 become scope; §6 says where each landed.
 
-**Method.** <What was read in full, and against what; the second, independent read, and how its
-findings were verified; what was run and measured, before and after.>
+**Method.** <What the session read and swept, and against what; the agents' read: how many, how
+the code was split between them and what each was given; whether a second read ran, and why;
+how each finding was verified; what was run and measured, before and after.>
 
 **Severity.** *High*: an invariant is weakened, or a planned session is blocked as written.
 *Medium*: a defect or debt that will cost a later session, or a boundary or invariant whose
