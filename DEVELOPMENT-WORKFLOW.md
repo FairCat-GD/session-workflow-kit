@@ -725,6 +725,7 @@ is amended for it. The review commit and the push note's amend go the same way.
 - comments state the present (*Engineering practices*);
 - no file the change made obsolete stays;
 - the docs that describe the change are true (the cycle, step 7);
+- each invariant that `ARCHITECTURE.md` marks *Held by* this read still holds;
 - nothing private the stage cannot see: a home-directory path, attribution in a file, the
   owner's data;
 - a document that outlasts the round (`ARCHITECTURE.md`, `CLAUDE.md`, the user guide, the
@@ -1403,7 +1404,8 @@ logged in the *Decision log*. **Built** is what exists and how, with the decisio
 made on its own within its scope, each with its why; every session keeps it true. Until
 something is built, its Built part says "Not yet: Session <id>", or "Not yet: backlog, <item>"
 once the round that planned it closes without it. In the invariants, each rule and its why are
-decided and *Enforced by* is built; the debt and the baseline are built only.
+decided and *Enforced by* is built; that a rule is *Held by* a read instead is decided too. The
+debt and the baseline are built only.
 
 ## Overview
 
@@ -1452,10 +1454,13 @@ it is crossed, or "Not yet: Session <id>".>
 ## The invariants
 
 <Numbered. Each rule and its *Why* are decided. *Enforced by* is built: it names what fails when
-the rule breaks, and until that check exists, the session that builds it.>
+the rule breaks, and until that check exists, the session that builds it. A rule no script can
+check says *Held by* the last read of each diff instead. That choice is decided, by the intake
+or the user: a session never turns an *Enforced by* into a *Held by*. Keep these few, since a
+read is weaker than a check.>
 
 1. **<The rule>.** *Why:* <one line>. *Enforced by* <the lint rule, type, test or harness
-   check>.
+   check>, or *Held by* the last read of each diff.
 <n>. **Nothing private enters the repository.** *Why:* any repository may be published, and
    history cannot be cleaned without a rewrite. *Enforced by* the hygiene stage (Session 1
    builds it; until then, Session 0's check of the term list): the owner's term list against

@@ -16,7 +16,10 @@ Session 0 writes documents and no product code. Its output is:
 The PDD is a draft, and it will leave things open that a build cannot. Before writing anything,
 list what it leaves underdetermined, including at least:
 - **What v1 is.** The smallest version that is worth using, and everything in the PDD that is
-  explicitly *not* v1.
+  explicitly *not* v1. Where the PDD asks v1 to keep something open for a later version (a
+  seam, a field, a format), that is v1 scope: ask what, and why. It becomes a Decided part of
+  the architecture with its reason, and one check in v1 that uses it the way the later version
+  will. Without such a check it is a Direction in the backlog, not something v1 builds.
 - **Platform and stack.** Language, framework, runtime, any version that must be pinned, and
   where the test runner's runtime differs from the shipped one.
 - **External systems.** Every app, service or OS facility it talks to or runs inside: what
@@ -29,6 +32,10 @@ list what it leaves underdetermined, including at least:
   Which of them, and what else, only one chat can use at a time (a live external app, a
   single-instance desktop app, a fixed port, one real device): these are the project's
   exclusive resources, which parallel parts never run.
+- **Checks that cost money or vary between runs,** only where the product has a model inside:
+  which evals exist, what a run of each costs, and the threshold each must meet. They stay out
+  of `verify`. A block that needs one names it in its Gates, with the number of runs and the
+  threshold; a paid run needs my yes; and the model's id is a pin.
 - **Distribution.** How it is built, signed, installed and updated, or explicitly not.
 - **Versions and the remote.** Each session is a release by default; say if this project should
   release at milestones instead. Which versions are milestones that get a tag. Whether there is
@@ -312,7 +319,7 @@ Among them, every project has the ones below.>
 2. <The product's own acceptance: what is built, and what passes>.
 3. `verify` is green and every harness passes, with the counts in `ARCHITECTURE.md`'s baseline.
 4. Every invariant's and every boundary's enforcement exists and is described in
-   `ARCHITECTURE.md`.
+   `ARCHITECTURE.md`; an invariant marked *Held by* the last read of each diff needs none.
 5. `docs/ARCHITECTURE.md`'s Built parts describe the system as built; `docs/USER-GUIDE.md` and
    a truthful README exist; `CLAUDE.md` points at them.
 6. Everything still open is in `docs/BACKLOG.md`, and `docs: close round 1` has emptied
@@ -371,7 +378,8 @@ them) and anything still open moves to `docs/BACKLOG.md`. **State lives in
 ## Invariants — these are rules, not preferences
 
 <Numbered, copied from ARCHITECTURE.md's invariants, and changed with them. Say how each is
-enforced (a lint rule, a type, a test) where it is.>
+enforced (a lint rule, a type, a test) where it is, or that the last read of each diff holds
+it.>
 
 ## <A pinned dependency or stack trap, as a heading that states the rule>
 
