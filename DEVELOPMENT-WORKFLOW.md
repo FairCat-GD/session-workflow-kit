@@ -72,13 +72,14 @@ human's: what an intake answered, and what the human settled with a session, in 
 stop or when confirming. A session writes into it only what the human decided. Each addition or
 change after Session 0 is written straight in, with a dated line in the file's *Decision log*;
 it amends every later block it reaches (*The rules*, 3), and the handoff names it. Git keeps the
-earlier wording. **Built** is what exists and how: what sessions built within what is decided
-(an entity, field or migration within the data layer's rules, a message within the decided
-protocol, a test), the decisions a session made on its own within its scope, each with its why
-and in the section it belongs to, the debt and the baseline. Every session keeps it true, and
-may revise an earlier session's decision there, giving the reason in its done-note. A choice
-that spans subsystems is the human's. A session that finds a Decided part wrong stops (*The
-rules*, 2).
+earlier wording. **Built** is a map of what sessions built within what is decided (an entity,
+field or migration within the data layer's rules, a message within the decided protocol, a
+test): where it lives and how the parts connect; the decisions a session made on its own within
+its scope that reach beyond one module, each with its why and in the section it belongs to;
+what a run or a measurement showed; the debt and the baseline. It does not retell how the code
+works: the code is the only copy of that. Every session keeps it true, and may revise an
+earlier session's decision there, giving the reason in its done-note. A choice that spans
+subsystems is the human's. A session that finds a Decided part wrong stops (*The rules*, 2).
 
 **A Decided part is confirmed against code by the first session that builds on it.** Once its
 `verify` is green, and before it keeps the docs true (the cycle, step 7), that session shows the
@@ -146,15 +147,15 @@ However it starts, it goes through an intake.
      the code. It is a session with its own block, whose Read line is everything, and it writes
      `docs/spec/REVIEW-<date>.md` (template at the end): findings only, no product code, no
      version. It does correct a Built part of `ARCHITECTURE.md` that fell behind code doing
-     what was decided, in its own commit, so no later session builds on it. Code that breaks a
-     Decided part is a finding, for the human. Where a milestone goes out beyond the
-     repository (its tag, a publish, a rollout to users), that step waits for the review: the
-     intake plans it after the review, in the review's block where it is only a tag (*Git*),
-     otherwise in the next session's block or a block of its own, and never in the session
-     before the review. In the review's plan mode the human picks which findings become scope,
-     and which of them the milestone waits for. Those go to an inserted fix session, which cuts
-     a fix version. Each of the rest becomes an amendment to a later block or part of an
-     inserted fix session.
+     what was decided, and cuts from one what retells the code (*Engineering practices*), in
+     its own commit, so no later session builds on it. Code that breaks a Decided part is a
+     finding, for the human. Where a milestone goes out beyond the repository (its tag, a
+     publish, a rollout to users), that step waits for the review: the intake plans it after
+     the review, in the review's block where it is only a tag (*Git*), otherwise in the next
+     session's block or a block of its own, and never in the session before the review. In the
+     review's plan mode the human picks which findings become scope, and which of them the
+     milestone waits for. Those go to an inserted fix session, which cuts a fix version. Each
+     of the rest becomes an amendment to a later block or part of an inserted fix session.
    - **A shorter round places none, and its intake offers one only with a reason.** The reason
      is that more than five build sessions, the ones that change product code, will have run
      since the last architecture review by the time the round closes, or since Session 1 where
@@ -190,10 +191,11 @@ However it starts, it goes through an intake.
      done by hand. A Built part of `ARCHITECTURE.md` that still says "Not yet" for this round
      names its backlog item instead of a session.
    - **The round's last session reads, cold, the sections of `ARCHITECTURE.md` the round's
-     blocks named**, against the code. It corrects a Built part that drifted, and brings any
-     Decided part the code breaks to the human. Round 1's documentation pass reads all of it.
-     Where the read finds a citation of a spec file (*A clean repository*, "What no script
-     judges"), it rewrites it, unless the line is one that is never rewritten.
+     blocks named**, against the code. It corrects a Built part that drifted, cuts what retells
+     the code (*Engineering practices*), and brings any Decided part the code breaks to the
+     human. Round 1's documentation pass reads all of it. Where the read finds a citation of a
+     spec file (*A clean repository*, "What no script judges"), it rewrites it, unless the line
+     is one that is never rewritten.
    - **The round's last session writes the round's entry in `docs/ROUNDS.md`** (template at
      the end), before its commit, so the review covers it. It writes from the records, not
      from memory: its block's Read line names every done-note's Amendments and the spec's
@@ -214,8 +216,8 @@ However it starts, it goes through an intake.
      in the handoff's sha of the review commit, where the last done-note can still be read in
      full. Git history keeps the specs.
    - **Round 1 also owes a documentation pass**, planned as a real session, its last:
-     - `docs/ARCHITECTURE.md`, read cold against the code: every Built part true, and the
-       baseline current;
+     - `docs/ARCHITECTURE.md`, read cold against the code: every Built part true, and a map,
+       not a retelling; and the baseline current;
      - `docs/USER-GUIDE.md`;
      - a truthful README.
 
@@ -315,10 +317,11 @@ the repository.
    - `CHANGELOG.md`: an entry for everything user-visible, under the session's version, and
      the version bumped in the manifest (see *Versions and the changelog*);
    - `docs/ARCHITECTURE.md`, after confirming with the human what the block lists under
-     **Confirms**: the Built parts the change touches, with the decisions the session made on
-     its own and any new known debt; the baseline table for every count that moved; and, under
-     Decided, with a *Decision log* line each, what the human settled with the session (*The
-     documents*);
+     **Confirms**: the Built parts the change touches (a map of the code, not a retelling:
+     *Engineering practices*), with the decisions the session made on its own that reach beyond
+     one module and any new known debt; the baseline table for every count that moved; and,
+     under Decided, with a *Decision log* line each, what the human settled with the session
+     (*The documents*);
    - `docs/USER-GUIDE.md`, for any behaviour a user now sees differently;
    - `README.md`, when what the thing is, how it runs, or a number it states changes;
    - `CLAUDE.md`, when a standing rule, a command, a pin or a standing trap changes;
@@ -558,7 +561,7 @@ Each commit's subject is in *Git*.
 | **Merge** of a part, or of a contract change | the branch's commits, as one `--no-ff` merge, with the human's resolution of any conflict or red `verify`, and nothing else | — | — |
 | **Paused at integration** | — | the handoff, naming the open parts and their branches | — |
 | **Review** | the fixes and their tests; the done-note's Review section | that version's CHANGELOG entry; the docs the fixes touched; the handoff; `SESSIONS.md`, if the review opened a session | — |
-| **Architecture review** | `docs/spec/REVIEW-<date>.md`; the block's done-note | `SESSIONS.md` (the blocks amended from it, a session it inserted, the versions that shift); the spec, where the human amended a decision; `ARCHITECTURE.md`'s Decided parts and *Decision log*, where the human changed one, and its Built parts the review found stale; the handoff | — |
+| **Architecture review** | `docs/spec/REVIEW-<date>.md`; the block's done-note | `SESSIONS.md` (the blocks amended from it, a session it inserted, the versions that shift); the spec, where the human amended a decision; `ARCHITECTURE.md`'s Decided parts and *Decision log*, where the human changed one, and its Built parts the review found stale or retelling the code; the handoff | — |
 | **Close**, after the round's last review | — | the handoff, with the sha of the review commit | every file in `docs/spec/` |
 
 - **An intake's review** fixes the spec, the architecture and the plan. It has no CHANGELOG
@@ -693,7 +696,8 @@ one in pushed history (see *The full scan*):
 
 Session 1 builds the stage in the project's own language, from the design in the workflow
 kit's `KICKOFF.md`, which Session 0 copies into Session 1's block; from then on the stage's
-code holds the design, and ARCHITECTURE's testing strategy describes it.
+code holds the design, and ARCHITECTURE's testing strategy says what the stage covers and what
+it cannot see.
 - **The term list lives outside every repository,** in one plain-text file,
   `~/.config/hygiene/terms.txt`: one word per line, shared by all of the owner's projects,
   because a name private in one is private in all. No repository holds the terms, nor hashes
@@ -738,9 +742,10 @@ is amended for it. The review commit and the push note's amend go the same way.
 **What no script judges.** That last read of the diff looks for what needs judgement:
 - the message says what changed and why, the way a reader of the product would put it (*Git*);
 - no dead code, and no code left commented out;
-- comments state the present (*Engineering practices*);
+- comments state the present and say what the code cannot say (*Engineering practices*);
 - no file the change made obsolete stays;
-- the docs that describe the change are true (the cycle, step 7);
+- the docs that describe the change are true (the cycle, step 7), and a Built part maps the
+  code without retelling it;
 - each invariant that `ARCHITECTURE.md` marks *Held by* this read still holds;
 - nothing private the stage cannot see: a home-directory path, attribution in a file, the
   owner's data;
@@ -856,10 +861,14 @@ and the next session is an intake.
   vacuously for weeks.
 - **One home per shape.** A duplicate that has drifted once will drift again. The second
   copy of a component, hook or rule is the moment to share it, not the fifth.
-- **Comments and names state the present.** A comment, a name or a test title says why the
-  code is shaped the way it is now. It never carries a session id, "used to", "until v0.x" or
-  a review story; git history and the done-notes keep those. Where the story *is* the reason,
-  keep one clause.
+- **Comments and names state the present.** A comment, a name or a test title says what the
+  code cannot say: why it is shaped the way it is now, what must stay true, or what breaks if
+  it changes. A comment never says what the next lines do. It is clear, and no longer than it
+  needs to be to explain what it was written for. No comment, name or test title carries a
+  session id, "used to", "until v0.x" or a review story; git history and the done-notes keep
+  those. Where the story *is* the reason, keep one clause. A docstring that a tool shows to
+  people or to a model (a command's help, generated documentation, a model's list of tools) is
+  interface, not comment: it says what the thing does.
 - **"Watch for" lines.** Every session block ends with its specific traps, because traps are
   what a fresh context misses; a trap every session can hit goes into `CLAUDE.md` instead (*The
   handoff*).
@@ -875,6 +884,17 @@ and the next session is an intake.
   single module is that module's comment. Without this the file grows into one list nobody can
   read in a session: one project's reached 3,200 lines, half of them a single list of
   decisions.
+- **A Built part is a map, not a retelling.** Chiefly it says where a thing lives, with the
+  names a session would search for; what it connects to (what calls it, what it hands on), with
+  any rule another module relies on, in a clause that points at where the code holds it; each
+  decision a session made that reaches beyond one module, with its why; and what a run or a
+  measurement showed that no test holds, with the version it was measured on. Keep what a
+  session could not learn from the files the map names. How the code works step by step, its
+  values and its branches are in those files, and a second copy drifts. Which session built a
+  thing, and when, is history: the done-notes and git keep it. Cutting a retelling leaves the
+  map: a built thing always says where it lives. A part the outline gives its own form
+  (*Enforced by*, the testing table, the debt, the baseline) keeps that form. In one project
+  three-quarters of the Built parts retold the code.
 - **Adversarial plan review.** A separate agent attacks a plan before the human sees it. It is
   costly, so it runs only on the human's yes, and asking says so. Session 0 asks at its intake,
   recommending yes. Any other session or intake asks only when its plan warrants it (the cycle,
@@ -1190,10 +1210,11 @@ A cold read and verified findings make a review worth its session. The code is r
 by fresh read-only agents: one, or several that split the code by area where it is more than
 one can hold. Each gets the documents, the code, the tests and the blocks ahead, and is asked
 what is wrong, what is missing and what will fail. The session reads the documents whole and
-sweeps them against the code: each invariant's and boundary's *Enforced by* located, and each
-Built claim and block pointer the sessions touched checked. It reads the rest of the code only
-where a finding leads, and keeps a finding only once it has verified it on the code path. Every
-claim points at `file:line` on a named commit, or at a measurement.
+sweeps them against the code: each invariant's and boundary's *Enforced by* located, each Built
+claim and block pointer the sessions touched checked, and what retells the code cut
+(*Engineering practices*). It reads the rest of the code only where a finding leads, and keeps
+a finding only once it has verified it on the code path. Every claim points at `file:line` on a
+named commit, or at a measurement.
 
 A second read, by the session itself, is the exception. Where what is under review is among the
 riskiest (data that cannot be rebuilt, a privacy or security rail, a layer everything after it
@@ -1430,12 +1451,13 @@ round and the item in words: "round 4, decision 9".
 
 How the system is built. **Decided** is the user's: what an intake answered or the user
 settled with a session. It changes only with the user, and each change after Session 0 is
-logged in the *Decision log*. **Built** is what exists and how, with the decisions a session
-made on its own within its scope, each with its why; every session keeps it true. Until
-something is built, its Built part says "Not yet: Session <id>", or "Not yet: backlog, <item>"
-once the round that planned it closes without it. In the invariants, each rule and its why are
-decided and *Enforced by* is built; that a rule is *Held by* a read instead is decided too. The
-debt and the baseline are built only.
+logged in the *Decision log*. **Built** is a map of what exists: where it lives, how it
+connects, the decisions a session made on its own that reach beyond one module, each with its
+why, and what a run or a measurement showed. It does not retell the code; every session keeps
+it true. Until something is built, its Built part says "Not yet: Session <id>", or "Not yet:
+backlog, <item>" once the round that planned it closes without it. In the invariants, each rule
+and its why are decided and *Enforced by* is built; that a rule is *Held by* a read instead is
+decided too. The debt and the baseline are built only.
 
 ## Overview
 
@@ -1459,8 +1481,8 @@ service it calls, an OS facility it relies on), or "None": what crosses the boun
 and in what form, which side owns it, the versions supported, how it fails and what the product
 does then, and what the product must never assume about it.>
 
-**Built.** <How the product reaches each one, and what was learned about it: quirks, measured
-behaviour, the versions tested.>
+**Built.** <Where and through what the product reaches each one, and what was learned about it:
+quirks, measured behaviour, the versions tested.>
 
 ## Stack and pins
 
@@ -1468,7 +1490,7 @@ behaviour, the versions tested.>
 <YYYY-MM-DD>; where the test runner's runtime differs from the shipped one, and which check
 runs in the shipped one.>
 
-**Built.** <The runtime versions measured on this machine, not assumed, and when.>
+**Built.** <The runtime versions measured on this machine, not assumed, and the date measured.>
 
 ## Layout and boundaries
 
@@ -1501,7 +1523,8 @@ read is weaker than a check.>
 
 **Decided.** <The protocol, threading and runtime facts, stated here in full.>
 
-**Built.** <The messages, channels or endpoints that exist, each within the decided protocol.>
+**Built.** <Where the messages, channels or endpoints are defined, each within the decided
+protocol. The baseline counts them.>
 
 ## <The data layer: storage, migrations, backups, durability>
 
@@ -1513,7 +1536,8 @@ read is weaker than a check.>
 - **Machine identifiers, never renamed:** <package name, storage keys, bundle id, data
   directory, environment variables>, because data lives under them.
 
-**Built.** <The entities, fields, tables and migrations that exist.>
+**Built.** <Where the schema and its migrations live, and what about the data they do not show:
+a decision, a quirk, a measured size.>
 
 ## <One section per subsystem>
 
@@ -1522,9 +1546,11 @@ read is weaker than a check.>
 **Decided.** <What the subsystem does and its contracts, as the intake or the user settled
 them.>
 
-**Built.** Not yet: Session <id>. <Once built: the names, files and mechanisms, and the
-decisions a session made on its own, each with its why. If the round that planned it closes
-without building it: "Not yet: backlog, <item>.">
+**Built.** Not yet: Session <id>. <Once built: where it lives, and the names to search for; what
+it connects to, and any rule another module relies on; the decisions a session made on its own
+that reach beyond one module, each with its why; what a run or a measurement showed. Not how
+the code works. If the round that planned it closes without building it: "Not yet: backlog,
+<item>.">
 
 ## Testing strategy — <n> layers, and what each cannot see
 

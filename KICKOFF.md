@@ -122,8 +122,9 @@ recommends; they never settle a choice I have not made.
      the repository (its tag, a publish, a rollout to users), plan that step after its review.
    - **The last session of the round is the documentation pass,** and it releases `1.0.0`. Its
      Read line is everything, like an architecture review's:
-     - `docs/ARCHITECTURE.md` read cold against the code: every Built part true, what the
-       round did not build pointing at its backlog item, and the baseline current;
+     - `docs/ARCHITECTURE.md` read cold against the code: every Built part true, and a map,
+       not a retelling; what the round did not build pointing at its backlog item; and the
+       baseline current;
      - `docs/USER-GUIDE.md`;
      - the README;
      - `CLAUDE.md` pointed at the user guide too;
@@ -334,7 +335,7 @@ tune it.
 3. `verify` is green and every harness passes, with the counts in `ARCHITECTURE.md`'s baseline.
 4. Every invariant's and every boundary's enforcement exists and is described in
    `ARCHITECTURE.md`; an invariant marked *Held by* the last read of each diff needs none.
-5. `docs/ARCHITECTURE.md`'s Built parts describe the system as built; `docs/USER-GUIDE.md` and
+5. `docs/ARCHITECTURE.md`'s Built parts map the system as built; `docs/USER-GUIDE.md` and
    a truthful README exist; `CLAUDE.md` points at them.
 6. Everything still open is in `docs/BACKLOG.md`, round 1 has its entry in `docs/ROUNDS.md`,
    and `docs: close round 1` has emptied `docs/spec/`.
@@ -358,11 +359,12 @@ recommends, and never settle a choice the owner has not made. Leave out where it
 session's block names, before changing code.** It describes how the system is built: the stack
 and its pins, the layers and their boundaries, the data layer, the invariants, the testing
 strategy, and the deliberate decisions that look wrong until you know why. It keeps what is
-**Decided**, which changes only with the owner, apart from what is **Built**, which every
-session keeps true (*The documents* in `docs/DEVELOPMENT-WORKFLOW.md`). **The round's spec
-files in `docs/spec/` are the contract for what the round delivers**: read the parts your block
-names. `docs/DEVELOPMENT-WORKFLOW.md` is the session-based workflow this repo follows.
-`docs/BACKLOG.md` lists what has been named but not planned.
+**Decided**, which changes only with the owner, apart from what is **Built**, a map of the code
+and not a retelling of it, which every session keeps true (*The documents* in
+`docs/DEVELOPMENT-WORKFLOW.md`). **The round's spec files in `docs/spec/` are the contract for
+what the round delivers**: read the parts your block names. `docs/DEVELOPMENT-WORKFLOW.md` is
+the session-based workflow this repo follows. `docs/BACKLOG.md` lists what has been named but
+not planned.
 
 ## Working protocol
 
@@ -386,8 +388,11 @@ them) and anything still open moves to `docs/BACKLOG.md`. **State lives in
    `<manifest>` (surfaced in <where the product shows it>).
 4. If a decision is genuinely underdetermined, stop and ask rather than guessing — a guess
    becomes load-bearing for everything after it.
-5. Comments state the present: why the code is shaped this way now. No session ids, no
-   "until v0.x", no review stories — git history keeps those.
+5. Comments state the present and say what the code cannot say: why it is shaped this way now,
+   what must stay true, what breaks if it changes; never what the next lines do. A comment is
+   clear, and no longer than it needs to be to explain what it was written for. A docstring
+   that a tool shows to people or to a model is interface, and says what the thing does. No
+   session ids, no "until v0.x", no review stories — git history keeps those.
 
 ## Invariants — these are rules, not preferences
 
